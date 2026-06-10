@@ -10,7 +10,8 @@ function Home() {
     dateReceived: "2026-06-09",
     dateSupplied: "2026-06-10",
     quantity: 100,
-    floor: 2
+    floor: 2,
+    caseNo: 201345697
     };
 
     return <div className="welcome">

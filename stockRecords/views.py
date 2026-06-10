@@ -4,7 +4,7 @@ from .models import *
 from .serializers import *
 
 class partListView(ListAPIView):
-    queryset = parts.objects.all()
+    queryset = part.objects.all()
 
     serializer_class = partSerializer
 

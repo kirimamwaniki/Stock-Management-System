@@ -10,6 +10,7 @@ function InventoryList ({part}) {
                 <th style={{border: "1px solid white"}}>Date Supplied</th>
                 <th style={{border: "1px solid white"}}>Quantity</th>
                 <th style={{border: "1px solid white"}}>Floor No</th>
+                <th style={{border: "1px solid white"}}>Case No</th>
             </tr>
 
             <tr>
@@ -19,6 +20,7 @@ function InventoryList ({part}) {
                 <td>{part.dateSupplied}</td>
                 <td>{part.quantity}</td>
                 <td>{part.floor}</td>
+                <td>{part.caseNo}</td>
             </tr>
         </table>
     </div>

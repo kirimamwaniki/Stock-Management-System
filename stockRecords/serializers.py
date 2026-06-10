@@ -4,7 +4,7 @@ from .models import *
 class partSerializer(serializers.ModelSerializer):
 
     class Meta:
-        model = parts
+        model = part
         fields = "__all__"
 
 class stockSerializer(serializers.ModelSerializer):
