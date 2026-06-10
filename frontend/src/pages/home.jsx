@@ -1,37 +1,56 @@
 import { Link } from "react-router-dom"
 import AddInventory from "./addInventory"
 import InventoryList from "../components/inventoryList"
+import "../css/nav2.css"
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 function Home() {
 
-    const part = {
-    partNo: "P001",
-    shelfNo: "S12",
-    dateReceived: "2026-06-09",
-    dateSupplied: "2026-06-10",
-    quantity: 100,
-    floor: 2,
-    caseNo: 201345697
-    };
+    const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+
+    axios.get(
+      "http://127.0.0.1:8000/api/products/"
+    )
+    .then(response => {
+      setProducts(response.data);
+    })
+    .catch(error => {
+      console.log(error);
+    });
+
+  }, []);
 
     return <div className="welcome">
-        Welcome to the main page.
+        <div className="wel">
 
-        <button style={{marginRight: "10px"}}> 
-            <Link to="/addInventory">
-                Add Inventory
-            </Link>
-        </button>
-        
-        <button>
-            <Link to="/addShelf">
-                Add Shelf
-            </Link>
-        </button>
+            <div className="buttons">
+
+                <button style={{marginRight: "10px"}}>
+                        Export
+                </button> 
+
+                <button style={{marginRight: "10px"}}> 
+                    <Link to="/addInventory" style={{textDecoration: "none"}}>
+                        Add Inventory
+                    </Link>
+                </button>
+                
+                <button>
+                    <Link to="/addShelf" style={{textDecoration: "none"}}>
+                        Add Shelf
+                    </Link>
+                </button>      
+            </div>   
+        </div>
 
         <div className="table-data">
-            <InventoryList part={part}/>
+            <InventoryList products={products}/>
         </div>
+
+        <Link>See case numbers</Link>
     </div>
 }
 

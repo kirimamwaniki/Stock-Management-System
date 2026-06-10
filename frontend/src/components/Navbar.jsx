@@ -1,13 +1,18 @@
+import "../css/navbar.css"
+
 function Navbar() {
   return (
-    <nav>
+    <div className="nav-body">
       <h2>Inventory System</h2>
 
-      <form className="search-form">
-        <input type="text"  placeholder="Search product.. "/>
-        <button type="submit" className="search-btn">search</button>
-      </form>
-    </nav>
+      <div className="search-div">
+        <form className="search-container">
+          <input type="text"  placeholder="Search product.. " className="search-input"/>
+          <button type="submit" className="search-btn">search</button>
+        </form>
+      </div>
+      
+    </div>
   );
 }
 

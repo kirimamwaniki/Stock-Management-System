@@ -19,6 +19,7 @@ class case_no (models.Model):
     caseNo = models.IntegerField(primary_key=True)
     partNo = models.ForeignKey(
         part,
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
+        related_name="cases"
     )
     dateSupplied = models.DateTimeField(auto_now_add=True)

@@ -7,7 +7,7 @@ import AddShelf from './pages/addShelf';
 
 function App() {
   return (
-    <>
+    <div>
       <Navbar />
       <main className='main-content'>
         <Routes>
@@ -17,7 +17,7 @@ function App() {
         </Routes>
       </main>
 
-    </>
+    </ div>
     
   )
 }

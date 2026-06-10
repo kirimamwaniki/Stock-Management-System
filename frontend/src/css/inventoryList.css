@@ -1,0 +1,57 @@
+table {
+  width: 100%;
+  border-collapse: separate; 
+  border-spacing: 0;
+  margin-top: 20px;
+  background-color: #111827; /* Deep card layout layer */
+  border: 1px solid #1F2937;  /* Outer boundary border */
+  border-radius: 8px;        /* Smooth, rounded table corners */
+  overflow: hidden;          /* Clips internal rows to the border radius */
+}
+
+th {
+  background-color: #1F2937; /* Clean grey-blue track for the header row */
+  color: #9CA3AF;            /* Light gray text for structural headers */
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase; /* Modern technical dashboard look */
+  letter-spacing: 0.5px;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid #374151;
+  text-align: center;
+}
+
+td {
+  color: #E5E7EB;            /* Crisp off-white row data text */
+  font-size: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #1F2937; /* Thin divider grid line between entries */
+  text-align: center;
+}
+
+/* Zebra striping to read rows smoothly across wide monitors */
+tr:nth-child(even) td {
+  background-color: #161E2D; 
+}
+
+/* Soft highlight when hovering mouse over inventory line items */
+tr:hover td {
+  background-color: #1F2937; 
+}
+
+button{
+  background-color: #6366F1;      /* Matching primary accent violet */
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;             /* Slightly smaller corner curve to fit inner wall */
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button:hover{
+  background-color: #4F46E5; 
+}

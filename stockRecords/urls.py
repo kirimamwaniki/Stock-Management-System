@@ -2,6 +2,11 @@ from django.urls import path
 from .views import *
 
 urlpatterns = [
-    path("parts/", partListView.as_view()),
-    path("shelf/", shelfListView.as_view())
+    path(
+        "products/",
+        get_parts
+    ),
+    path("shelf/", shelfListView.as_view()),
+    path("case/", caseListView.as_view()),
+    path("test/", test_api)
 ]

@@ -1,0 +1,62 @@
+.nav-body{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-bottom: 1px solid grey;
+}
+
+h2{
+    font-weight: lighter;
+}
+
+
+/* --- Master Wrapper Component --- */
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: #1E293B;      /* Sleek dark slate tint */
+  border: 1px solid #334155;      /* Subtle border boundary line */
+  border-radius: 8px;             /* Perfectly rounded corners */
+  padding: 3px;                   /* Inner cushion around the button */
+  width: 320px;                   /* Standard modern desk utility length */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Focused operational state */
+.search-container:focus-within {
+  border-color: #6366F1;          /* Changes border to active indigo on click */
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); /* Soft visual glow halo */
+}
+
+/* --- Inline Input Formatting --- */
+.search-input {
+  flex: 1;                        /* Allows the field to fill up available space */
+  background: transparent;        /* Strips original box color layers */
+  border: none;                   /* Erases internal box outlines completely */
+  outline: none;                  /* Prevents browser-default click boxes */
+  color: #FFFFFF;                 /* Clear white type font */
+  font-size: 14px;
+  padding: 6px 12px;
+}
+
+.search-input::placeholder {
+  color: #64748B;                 /* Soft placeholder text gray */
+}
+
+/* --- Integrated Inline Button --- */
+.search-btn {
+  background-color: #6366F1;      /* Matching primary accent violet */
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;             /* Slightly smaller corner curve to fit inner wall */
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.search-btn:hover {
+  background-color: #4F46E5;      /* Rich violet layer on hover */
+}

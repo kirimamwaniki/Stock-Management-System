@@ -1,27 +1,59 @@
-function InventoryList ({part}) {
+import "../css/inventoryList.css"
+
+
+
+function InventoryList ({products}) {
+
+    
 
     return <div className="inventory-page">
 
         <table className="inventory-table" >
-            <tr >
-                <th style={{border: "1px solid white"}}>Part No</th>
-                <th style={{border: "1px solid white"}}>Shelf No</th>
-                <th style={{border: "1px solid white"}}>Date Received</th>
-                <th style={{border: "1px solid white"}}>Date Supplied</th>
-                <th style={{border: "1px solid white"}}>Quantity</th>
-                <th style={{border: "1px solid white"}}>Floor No</th>
-                <th style={{border: "1px solid white"}}>Case No</th>
-            </tr>
+            
+            <thead>
+                <tr >
+                    <th >Part No</th>
 
-            <tr>
-                <td>{part.partNo}</td>
-                <td>{part.shelfNo}</td>
-                <td>{part.dateReceived}</td>
-                <td>{part.dateSupplied}</td>
-                <td>{part.quantity}</td>
-                <td>{part.floor}</td>
-                <td>{part.caseNo}</td>
-            </tr>
+                    <th >
+                        <select name="destination" required>
+                            <option value="select"> Shelf 1</option>
+                            <option value="1">Shelf 2</option>
+                            <option value="2"> Shelf 3</option>
+                        </select>
+                    </th>
+
+                    <th >Date Received</th>
+                    
+                    <th >Quantity</th>
+                    
+                    <th >
+                        <select name="destination" required>
+                            <option value="select">Floor 1</option>
+                            <option value="1">Floor 3</option>
+                            <option value="2"> Floor 2</option>
+                        </select>
+                    </th>
+                    
+                    <th> actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {products.map((product) => (
+                    <tr key={product.partNo}>
+                        <td>{product.partNo}</td>
+                        <td>{product.shelfNo}</td>
+                        <td>{product.dateReceived}</td>
+                        <td>{product.quantity}</td>
+                        <td>{product.floor}</td>
+                        <td>
+                            <button style={{ marginRight: "10px" }}>📋</button>
+                            <button style={{ marginRight: "10px" }}>✏️</button>
+                            <button>🗑️</button>
+                        </td>
+                    </tr>
+                ))}
+            </tbody>
         </table>
     </div>
 }
