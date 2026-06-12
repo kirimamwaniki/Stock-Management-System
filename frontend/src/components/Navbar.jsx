@@ -1,18 +1,24 @@
 import "../css/navbar.css"
+import { Link } from "react-router-dom"
 
 function Navbar() {
   return (
-    <div className="nav-body">
-      <h2>Inventory System</h2>
+    <>
+      <ul>
+        <li>
+          <Link to="/">
+            Home
+          </Link>
+        </li>
 
-      <div className="search-div">
-        <form className="search-container">
-          <input type="text"  placeholder="Search product.. " className="search-input"/>
-          <button type="submit" className="search-btn">search</button>
-        </form>
-      </div>
-      
-    </div>
+        <li>
+            <form className="search-container" onSubmit={(e) => e.preventDefault()}>
+              <input type="text" placeholder="Search product.. " className="search-input"/>
+              <button type="submit" className="search-btn">search</button>
+            </form>
+        </li>
+      </ul>
+    </>
   );
 }
 

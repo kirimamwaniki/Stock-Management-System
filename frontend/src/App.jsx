@@ -4,6 +4,8 @@ import Navbar from './components/Navbar'
 import AddInventory from './pages/addInventory'
 import Home from './pages/home';
 import AddShelf from './pages/addShelf';
+import CaseNo from './pages/caseNumbers';
+import Modification from './pages/modifyPart';
 
 function App() {
   return (
@@ -14,6 +16,8 @@ function App() {
           <Route path='/' element={<Home />} />
           <Route path='/addInventory' element={<AddInventory/>}/>
           <Route path='/addShelf' element={<AddShelf /> } />
+          <Route path='/caseNo' element={<CaseNo />} />
+          <Route path='/modify' element={<Modification />} />
         </Routes>
       </main>
 

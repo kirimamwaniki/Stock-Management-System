@@ -50,7 +50,7 @@ function Home() {
             <InventoryList products={products}/>
         </div>
 
-        <Link>See case numbers</Link>
+        <Link to="/caseNo">See case numbers</Link>
     </div>
 }
 

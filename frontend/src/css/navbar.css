@@ -1,25 +1,46 @@
-.nav-body{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-    border-bottom: 1px solid grey;
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0f172a; /* Added a dark background so white text is visible */
+  /* Modern alignment fix */
+  display: flex;
+  align-items: center; 
+  justify-content: space-between; 
+  border-bottom: 1px solid black;
+  margin-bottom: 50px;
 }
 
-h2{
-    font-weight: lighter;
+ul li {
+  /* Removed float: left to let flexbox manage the space */
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 18px 16px; /* Slightly increased to match search container height */
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #111111;
+}
 
 /* --- Master Wrapper Component --- */
 .search-container {
   display: flex;
   align-items: center;
-  background-color: #1E293B;      /* Sleek dark slate tint */
-  border: 1px solid #334155;      /* Subtle border boundary line */
-  border-radius: 8px;             /* Perfectly rounded corners */
-  padding: 3px;                   /* Inner cushion around the button */
-  width: 320px;                   /* Standard modern desk utility length */
+  background-color: #1E293B;      
+  border: 1px solid #334155;      
+  border-radius: 8px;             
+  padding: 3px;                   
+  width: 320px;                   
+  margin-right: 16px; /* Gives spacing from the right edge of the screen */
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 

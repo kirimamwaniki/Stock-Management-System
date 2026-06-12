@@ -1,10 +1,13 @@
 import "../css/inventoryList.css"
+import { Link } from "react-router-dom"
 
 
 
 function InventoryList ({products}) {
 
-    
+    function Delete () {
+        alert("are you sure you want to delete")
+    }
 
     return <div className="inventory-page">
 
@@ -47,9 +50,24 @@ function InventoryList ({products}) {
                         <td>{product.quantity}</td>
                         <td>{product.floor}</td>
                         <td>
-                            <button style={{ marginRight: "10px" }}>📋</button>
-                            <button style={{ marginRight: "10px" }}>✏️</button>
-                            <button>🗑️</button>
+                            <div className="tooltip-container">
+                                <button style={{ marginRight: "10px" }}>
+                                    <Link 
+                                    to="/modify" 
+                                    state={{product}}
+                                    style={{textDecoration: "none"}}
+                                    >
+                                        ✏️</Link>
+                                </button>
+
+                                <span className="tooltip-text">Modify</span>
+                            </div>
+                            
+                            <div className="tooltip-container">
+                                <button onClick={Delete}>🗑️</button>
+
+                                <span className="tooltip-text">Delete</span>
+                            </div>
                         </td>
                     </tr>
                 ))}

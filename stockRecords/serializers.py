@@ -7,6 +7,7 @@ class partSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    dateReceived = serializers.DateTimeField(format="%Y-%m-%d", read_only=True)
     class Meta:
         model = part
         fields = [
@@ -17,7 +18,7 @@ class partSerializer(serializers.ModelSerializer):
             'quantity'
         ]
 
-class stockSerializer(serializers.ModelSerializer):
+class shelfSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = shelf
@@ -25,6 +26,18 @@ class stockSerializer(serializers.ModelSerializer):
 
 class caseSerializer(serializers.ModelSerializer):
 
+    quantity = serializers.IntegerField(
+        source = 'partNo.quantity',
+        read_only = True
+    )
+
+    dateSupplied = serializers.DateTimeField(format="%Y-%m-%d")
+
     class Meta:
         model = case_no
-        fields = "__all__"
+        fields = [
+            'caseNo',
+            'partNo',
+            'quantity',
+            'dateSupplied'
+        ] 

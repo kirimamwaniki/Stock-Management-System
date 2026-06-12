@@ -1,0 +1,86 @@
+.modify-container {
+    border-radius: 5px;
+    display: grid;
+    width: auto;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 15px;
+}
+
+.centered-container {
+    display: grid;
+    background-color: #1E293B;      /* Sleek dark slate tint */
+    border: 1px solid #334155;      /* Subtle border boundary line */
+    border-radius: 8px;             /* Perfectly rounded corners */
+    padding: 3px;                   /* Inner cushion around the button */
+    width: 320px; 
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px #0c1420;
+}
+
+p{
+    text-align: center;
+}
+
+.modify-form {
+    display: grid;
+    align-items: center;          
+}
+
+.shelf {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    color: #FFFFFF;
+}
+
+.modify-btn{
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.case-link {
+    text-align: center;
+    text-decoration: none;
+}
+
+.case-link:hover {
+    font-size: larger;
+
+}
+
+.quantity-input {
+    /* Layout & Sizing */
+  width: 100%;
+  max-width: 250px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+
+  /* Typography */
+  font-family: sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+
+  /* Background & Borders */
+  background-color: #212936;       /* Clean dark gray matching your UI */
+  border: 1px solid #374151;       /* Subtle border */
+  border-radius: 6px;              /* Soft rounded corners */
+  
+  /* Smooth interaction transition */
+  transition: all 0.2s ease-in-out;
+}
+
+.quantity-input::placeholder {
+    color: #9ca3af;                  /* Soft muted gray */
+  opacity: 1;   
+}
+
+.quantity-input::focus {
+    outline: none;                   /* Removes the default bright browser outline */
+    border-color: #6366f1;           /* Indigo border matching your main button color */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); /* Soft indigo glow effect */
+    background-color: #1e2530;   
+}

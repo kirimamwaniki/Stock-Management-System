@@ -40,6 +40,47 @@ tr:hover td {
   background-color: #1F2937; 
 }
 
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* 2. Hide the tooltip text by default and set up fade animation */
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  width: 200px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 8px 12px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Positions it just above the button */
+  left: 50%;
+  transform: translateX(-50%); /* Centers the tooltip perfectly */
+  transition: opacity 0.3s ease;
+}
+
+/* 3. Add a little arrow pointing to the button */
+.tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%; /* At the bottom of the tooltip */
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}
+
+/* 4. Show the tooltip when the user hovers over the container */
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
 button{
   background-color: #6366F1;      /* Matching primary accent violet */
   color: #FFFFFF;

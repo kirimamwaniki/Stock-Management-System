@@ -6,7 +6,19 @@ urlpatterns = [
         "products/",
         get_parts
     ),
-    path("shelf/", shelfListView.as_view()),
-    path("case/", caseListView.as_view()),
-    path("test/", test_api)
+    path("shelf/", 
+         get_shelf
+        ),
+
+    path(
+        "case/", 
+        get_caseNo
+        ),
+        
+    path("test/", test_api),
+
+    path(
+    "products/<str:pk>/",
+    update_part
+),
 ]

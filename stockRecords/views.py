@@ -5,6 +5,7 @@ from .serializers import *
 from django.http import JsonResponse
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
+from rest_framework import serializers
 
 
 class partListView(ListAPIView):
@@ -15,7 +16,7 @@ class partListView(ListAPIView):
 class shelfListView(ListAPIView):
     queryset = shelf.objects.all()
 
-    serializer_class = stockSerializer
+    serializer_class = shelfSerializer
 # Create your views here.
 
 class caseListView(ListAPIView):
@@ -30,14 +31,107 @@ def test_api(response):
         }
     )
 
-@api_view(['GET'])
+@api_view(['GET', 'POST'])
 def get_parts(request):
 
-    parts = part.objects.all()
+    if request.method == 'GET':
 
-    serializer = partSerializer(
-        parts,
+        parts = part.objects.all()
+
+        serializer = partSerializer(
+            parts,
+            many=True
+        )
+
+        return Response(serializer.data)
+
+    elif request.method == 'POST':
+
+        serializer = partSerializer(
+            data=request.data
+        )
+
+        if serializer.is_valid():
+
+            serializer.save()
+
+            return Response(
+                serializer.data,
+                status=201
+            )
+
+        print(serializer.errors)
+        return Response(
+            serializer.errors,
+            status=400
+        )
+    
+
+@api_view(['GET'])
+def get_caseNo(request):
+
+    cases = case_no.objects.all()
+
+    serializer = caseSerializer(
+        cases,
         many = True
     )
 
     return Response(serializer.data)
+
+@api_view(['GET', 'POST'])
+def get_shelf(request):
+
+    shelves = shelf.objects.all()
+
+    if request.method == 'GET':
+        serializer = shelfSerializer(
+            shelves,
+            many = True
+        )
+
+        return Response(serializer.data)
+    
+    elif request.method == 'POST':
+
+        serializer = shelfSerializer(
+            data = request.data
+        )
+
+        if serializer.is_valid():
+
+            serializer.save()
+
+            return Response(
+                serializer.data,
+                status=201
+            )
+
+        print(serializer.errors)
+        return Response(
+            serializer.errors,
+            status=400
+        )
+
+@api_view(['PUT'])
+def update_part(request, pk):
+
+    try:
+        part_obj = part.objects.get(partNo = pk)
+
+    except part.DoesNotExist:
+        return Response (status=404)
+    
+    serializer = partSerializer(
+        part_obj,
+        data = request.data
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+
+    return Response(
+        serializer.errors,
+        status=400
+    )
