@@ -20,5 +20,10 @@ urlpatterns = [
     path(
     "products/<str:pk>/",
     update_part
-),
+    ),
+
+    path(
+        "delete/<str:pk>/",
+        delete_part
+    )
 ]

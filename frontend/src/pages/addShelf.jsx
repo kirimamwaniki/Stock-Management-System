@@ -19,6 +19,7 @@ function AddShelf () {
                 }
             );
 
+            alert("added shelf")
             console.log(response.data);
 
         } catch(error) {
@@ -32,8 +33,6 @@ function AddShelf () {
     const [floor, addFloor] = useState("")
 
     return <div className="shelf-registration">
-
-        <Link to="/">Home</Link>
 
         <form className="part-form" onSubmit={handleSubmit}>
             <label htmlFor="shelf-no">Shelf Number</label>

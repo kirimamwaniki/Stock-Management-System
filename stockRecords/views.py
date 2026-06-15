@@ -135,3 +135,22 @@ def update_part(request, pk):
         serializer.errors,
         status=400
     )
+
+@api_view(['DELETE'])
+def delete_part(request, pk):
+
+    try:
+        part_obj = part.objects.get(partNo = pk)
+
+    except part.DoesNotExist:
+        return Response(
+            "Part not found",
+            status=404
+        )
+    
+    part_obj.delete()
+
+    return Response(
+        "part deleted successfully",
+        status=204
+    )

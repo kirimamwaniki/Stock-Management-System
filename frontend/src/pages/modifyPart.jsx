@@ -47,6 +47,7 @@ function Modification () {
 
         <div className="centered-container">
 
+            <p style={{fontWeight: "bold"}}>Modify for {partNo}</p>
             
             <form action="" className="modify-form" onSubmit={handleSubmit}>
 
@@ -56,8 +57,7 @@ function Modification () {
                 <input type="text" 
                 className="quantity-input"
                 value={quantity}
-                onChange={(e) => setQuantity(
-                    Number(e.target.value) + Number(quantity))}
+                onChange={(e) => setQuantity(e.target.value)}
                 />
 
                 <select name="" 

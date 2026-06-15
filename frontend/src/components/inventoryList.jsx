@@ -1,27 +1,80 @@
 import "../css/inventoryList.css"
 import { Link } from "react-router-dom"
+import Shelfdropdown from "./shelfDropdown"
+import axios from "axios"
+import { useState } from "react"
 
 
 
-function InventoryList ({products}) {
+function InventoryList ({products, setProducts}) {
 
-    function Delete () {
-        alert("are you sure you want to delete")
-    }
+    const [filteredProducts, setFilteredProducts] = useState([]);
+
+    const handleShelfChange = (e) => {
+        const selectedShelf = e.target.value;
+
+        setFilteredProducts(
+                products.filter(
+                    product => product.shelfNo === selectedShelf
+                )
+            );
+
+    };
+
+   /* const handleFloorChange = (e) => {
+        const selectedfloor = e.target.value;
+
+        setFilteredProducts(
+                products.filter(
+                    product => product.floor === selectedfloor
+                )
+            );
+
+    }; */
+
+    const deleteProduct = async (partNo) => {
+
+        const confirmed = window.confirm(
+            `Delete ${partNo}?`
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            await axios.delete(
+                `http://127.0.0.1:8000/api/delete/${partNo}/`
+            );
+
+            setProducts(
+                products.filter(
+                    product => product.partNo !== partNo
+                )
+            );
+
+            alert("Deleted successfully");
+
+        } catch (error) {
+
+            console.log(error.response?.data);
+
+        }
+    };
 
     return <div className="inventory-page">
 
         <table className="inventory-table" >
             
             <thead>
-                <tr >
+                <tr > 
                     <th >Part No</th>
 
                     <th >
-                        <select name="destination" required>
-                            <option value="select"> Shelf 1</option>
-                            <option value="1">Shelf 2</option>
-                            <option value="2"> Shelf 3</option>
+                        <select
+                        value={products.shelfNo}
+                        onChange={handleShelfChange}>
+                            <option value="">All</option>
+                            <Shelfdropdown />
                         </select>
                     </th>
 
@@ -29,20 +82,14 @@ function InventoryList ({products}) {
                     
                     <th >Quantity</th>
                     
-                    <th >
-                        <select name="destination" required>
-                            <option value="select">Floor 1</option>
-                            <option value="1">Floor 3</option>
-                            <option value="2"> Floor 2</option>
-                        </select>
-                    </th>
+                    <th >Floor</th>
                     
                     <th> actions</th>
                 </tr>
             </thead>
 
             <tbody>
-                {products.map((product) => (
+                {(filteredProducts.length ? filteredProducts : products).map((product) => (
                     <tr key={product.partNo}>
                         <td>{product.partNo}</td>
                         <td>{product.shelfNo}</td>
@@ -64,8 +111,11 @@ function InventoryList ({products}) {
                             </div>
                             
                             <div className="tooltip-container">
-                                <button onClick={Delete}>🗑️</button>
-
+                                <button
+                                    onClick={() => deleteProduct(product.partNo)}
+                                >
+                                    🗑️
+                                </button>
                                 <span className="tooltip-text">Delete</span>
                             </div>
                         </td>

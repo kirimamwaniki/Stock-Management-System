@@ -3,6 +3,7 @@ import { useState, useEffect } from "react"
 import axios from "axios";
 import { useLocation } from "react-router-dom";
 import Modification from "./modifyPart";
+import Shelfdropdown from "../components/shelfDropdown";
 
 function AddInventory (){
 
@@ -28,10 +29,11 @@ function AddInventory (){
         e.preventDefault();
 
         const recordExists = products.some(
-            products => products.partNo === partNo);
-
+            product => product.partNo === partNo
+        ); 
+        
         if (recordExists) {
-            <Modification />
+            alert("record exists")
             return;
         }
 
@@ -62,7 +64,6 @@ function AddInventory (){
 
     return <div className="part-registration">
 
-        <p>{products.partNo}</p>
 
         <form className="part-form" onSubmit={handleSubmit}>
             <label htmlFor="part-no">Part Number</label>
@@ -72,12 +73,13 @@ function AddInventory (){
             onChange={(e) => setPartNo(e.target.value)} 
             /> <br />
 
-            <label htmlFor="shelf-no">Shelf Number</label>
-            <input 
-            type="text" 
+            <select 
+            name="" id=""
             value={shelfNo}
-            onChange={(e) => setShelfNo(e.target.value)}
-            /><br />
+            onChange={(e) => setShelfNo(e.target.value)}>
+                <option value="shelf No">Select shelf no</option>
+                <Shelfdropdown />
+            </select> <br />
 
             <label htmlFor="quantity">Quantity</label>
             <input 

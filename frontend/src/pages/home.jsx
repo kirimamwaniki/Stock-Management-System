@@ -47,7 +47,10 @@ function Home() {
         </div>
 
         <div className="table-data">
-            <InventoryList products={products}/>
+            <InventoryList
+        products={products}
+        setProducts={setProducts}
+    />
         </div>
 
         <Link to="/caseNo">See case numbers</Link>
