@@ -6,6 +6,7 @@ import Home from './pages/home';
 import AddShelf from './pages/addShelf';
 import CaseNo from './pages/caseNumbers';
 import Modification from './pages/modifyPart';
+import AddCase from './pages/addCase';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path='/addShelf' element={<AddShelf /> } />
           <Route path='/caseNo' element={<CaseNo />} />
           <Route path='/modify' element={<Modification />} />
+          <Route path='/addCase' element={<AddCase />} />
         </Routes>
       </main>
 

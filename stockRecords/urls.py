@@ -14,6 +14,11 @@ urlpatterns = [
         "case/", 
         get_caseNo
         ),
+
+    path(
+        "add_case/",
+        update_caseNo
+    ),
         
     path("test/", test_api),
 

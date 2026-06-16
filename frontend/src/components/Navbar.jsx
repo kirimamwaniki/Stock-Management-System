@@ -12,6 +12,12 @@ function Navbar() {
         </li>
 
         <li>
+          <Link to="caseNo/">
+            Cases
+          </Link>
+        </li>
+
+        <li>
             <form className="search-container" onSubmit={(e) => e.preventDefault()}>
               <input type="text" placeholder="Search product.. " className="search-input"/>
               <button type="submit" className="search-btn">search</button>

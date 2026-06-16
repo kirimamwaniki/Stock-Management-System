@@ -71,9 +71,10 @@ function InventoryList ({products, setProducts}) {
 
                     <th >
                         <select
+                        className="Shelf-filter"
                         value={products.shelfNo}
                         onChange={handleShelfChange}>
-                            <option value="">All</option>
+                            <option value="">SHELF NO</option>
                             <Shelfdropdown />
                         </select>
                     </th>

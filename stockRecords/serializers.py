@@ -26,12 +26,7 @@ class shelfSerializer(serializers.ModelSerializer):
 
 class caseSerializer(serializers.ModelSerializer):
 
-    quantity = serializers.IntegerField(
-        source = 'partNo.quantity',
-        read_only = True
-    )
-
-    dateSupplied = serializers.DateTimeField(format="%Y-%m-%d")
+    dateSupplied = serializers.DateTimeField(format="%Y-%m-%d", read_only=True)
 
     class Meta:
         model = case_no

@@ -31,12 +31,12 @@ function AddInventory (){
         const recordExists = products.some(
             product => product.partNo === partNo
         ); 
-        
+
         if (recordExists) {
             alert("record exists")
             return;
         }
-
+ 
         try {
 
             const response = await axios.post(
@@ -62,34 +62,39 @@ function AddInventory (){
     const [shelfNo, setShelfNo] = useState("");
     const [quantity, setQuantity] = useState("");
 
-    return <div className="part-registration">
+    return <div className="modify-container">
 
+        <div className="centered-container">
 
-        <form className="part-form" onSubmit={handleSubmit}>
-            <label htmlFor="part-no">Part Number</label>
-            <input 
-            type="text" 
-            value={partNo}
-            onChange={(e) => setPartNo(e.target.value)} 
-            /> <br />
+            <p>Add an Inventory</p>
+                <form className="modify-form" onSubmit={handleSubmit}>
+                    <label htmlFor="part-no">Part Number</label>
+                    <input 
+                    type="text" 
+                    value={partNo}
+                    onChange={(e) => setPartNo(e.target.value)} 
+                    /> <br />
 
-            <select 
-            name="" id=""
-            value={shelfNo}
-            onChange={(e) => setShelfNo(e.target.value)}>
-                <option value="shelf No">Select shelf no</option>
-                <Shelfdropdown />
-            </select> <br />
+                    <select 
+                    name="" id=""
+                    value={shelfNo}
+                    onChange={(e) => setShelfNo(e.target.value)}>
+                        <option value="shelf No">Select shelf no</option>
+                        <Shelfdropdown />
+                    </select> <br />
 
-            <label htmlFor="quantity">Quantity</label>
-            <input 
-            type="text" 
-            value={quantity}
-            onChange={(e) => setQuantity(e.target.value)}
-            /><br />
+                    <label htmlFor="quantity">Quantity</label>
+                    <input 
+                    type="text" 
+                    value={quantity}
+                    onChange={(e) => setQuantity(e.target.value)}
+                    /><br />
 
-            <button type="submit">Add record</button>
-        </form>
+                    <button type="submit"
+                    style={{marginBottom: "10px"}}>Add record</button>
+                </form>
+
+        </div>
     </div>
 
 }

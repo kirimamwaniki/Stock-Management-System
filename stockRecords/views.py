@@ -79,6 +79,31 @@ def get_caseNo(request):
 
     return Response(serializer.data)
 
+@api_view(['POST'])
+def update_caseNo(request):
+
+    serializer = caseSerializer(
+        data = request.data
+    )
+
+    if serializer.is_valid():
+
+        serializer.save()
+
+        return Response(
+            serializer.data,
+            status=201
+        )
+    
+    print(serializer.errors)
+    return Response(
+        serializer.errors,
+        status=400
+    )
+
+
+
+
 @api_view(['GET', 'POST'])
 def get_shelf(request):
 

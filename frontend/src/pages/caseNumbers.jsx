@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 function CaseNo (){
 
@@ -25,7 +26,9 @@ function CaseNo (){
             <p>Case Numbers</p>
 
             <button> 
-                Add Case
+                <Link to="/AddCase">
+                    Add Case
+                </Link>
             </button>
         </div>
 

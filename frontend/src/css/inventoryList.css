@@ -96,3 +96,13 @@ button{
 button:hover{
   background-color: #4F46E5; 
 }
+
+.shelf-filter{
+  border: none;
+  background-color: transparent;
+}
+
+option{
+  background-color: #111827;
+  border-radius: 5px;
+}
