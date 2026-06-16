@@ -138,7 +138,7 @@ def get_shelf(request):
             status=400
         )
 
-@api_view(['PUT'])
+@api_view(['PUT', 'PATCH'])
 def update_part(request, pk):
 
     try:
@@ -149,7 +149,8 @@ def update_part(request, pk):
     
     serializer = partSerializer(
         part_obj,
-        data = request.data
+        data = request.data,
+        partial = (request.method == 'PATCH')
     )
 
     if serializer.is_valid():

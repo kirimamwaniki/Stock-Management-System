@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import Shelfdropdown from "./shelfDropdown"
 import axios from "axios"
 import { useState } from "react"
+import AddCase from "../pages/addCase"
 
 
 
@@ -107,15 +108,23 @@ function InventoryList ({products, setProducts}) {
                                     >
                                         ✏️</Link>
                                 </button>
-
                                 <span className="tooltip-text">Modify</span>
                             </div>
                             
-                            <div className="tooltip-container">
+                            <div class style={{ marginRight: "10px" }}Name="tooltip-container">
                                 <button
                                     onClick={() => deleteProduct(product.partNo)}
                                 >
                                     🗑️
+                                </button>
+                                <span className="tooltip-text">Delete</span>
+                            </div>
+
+                            <div className="tooltip-container">
+                                <button>
+                                    <Link to="/addCase">
+                                        Case
+                                    </Link>
                                 </button>
                                 <span className="tooltip-text">Delete</span>
                             </div>

@@ -8,7 +8,6 @@ function AddCase() {
     const [quantity, setQuantity] = useState("");
     const [caseNo, setCaseNo] = useState("");
     const [partNo, setPartNo] = useState("");
-
     //sets the values requested from the db to the state
     useEffect( () => {
 
@@ -37,9 +36,11 @@ function AddCase() {
             return;
         }
 
+        const updatedQuantity =quantityConfirm.quantity - Number(quantity)
+
         if (quantityConfirm.quantity >= Number(quantity)){
             try{
-                const response = await axios.post(
+                const response1 = await axios.post(
                     "http://127.0.0.1:8000/api/add_case/",
                     {
                         partNo,
@@ -48,8 +49,17 @@ function AddCase() {
                     }
                 )
 
+                const response2 = await axios.patch(
+                    `http://127.0.0.1:8000/api/products/${partNo}/`,
+                    {
+                        quantity : updatedQuantity
+                    }
+                )
+
                 alert("case record successfuly")
-                console.log(response.data);
+                console.log(response1.data);
+                console.log(response2.data);
+
             } catch(error) {
                 
                 alert("cannot add record 😥")
