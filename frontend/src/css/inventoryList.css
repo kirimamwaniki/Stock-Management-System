@@ -81,22 +81,6 @@ tr:hover td {
   opacity: 1;
 }
 
-button{
-  background-color: #6366F1;      /* Matching primary accent violet */
-  color: #FFFFFF;
-  border: none;
-  border-radius: 6px;             /* Slightly smaller corner curve to fit inner wall */
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-button:hover{
-  background-color: #4F46E5; 
-}
-
 .Shelf-filter{
   border: none;
   background-color: transparent;

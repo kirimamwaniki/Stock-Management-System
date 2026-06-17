@@ -1,28 +1,27 @@
 import "../css/navbar.css"
-import { Link } from "react-router-dom"
+import { NavLink } from "react-router-dom";
+
 
 function Navbar() {
   return (
     <>
       <ul>
         <li>
-          <Link to="/">
+          <NavLink to="/" className={({ isActive }) =>
+            isActive ? "links active" : "links"
+          }>
             Home
-          </Link>
+          </NavLink>
         </li>
 
         <li>
-          <Link to="caseNo/">
+          <NavLink to="caseNo/" className={({ isActive }) =>
+            isActive ? "links active" : "links"
+          }>
             Cases
-          </Link>
+          </NavLink>
         </li>
 
-        <li>
-            <form className="search-container" onSubmit={(e) => e.preventDefault()}>
-              <input type="text" placeholder="Search product.. " className="search-input"/>
-              <button type="submit" className="search-btn">search</button>
-            </form>
-        </li>
       </ul>
     </>
   );

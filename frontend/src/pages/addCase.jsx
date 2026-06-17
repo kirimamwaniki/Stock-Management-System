@@ -76,10 +76,10 @@ function AddCase() {
         <div className="centered-container">
 
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className="modify-form">
 
-
-                <select className="modify-form"
+                <br />
+                <select 
                 value={partNo}
                 onChange={(e) => setPartNo(e.target.value)}>
 
@@ -92,20 +92,20 @@ function AddCase() {
                                 {product.partNo}    
                             </option>
                         ))}
-                </select>
+                </select> <br />
 
                 <input type="number"  
                 placeholder="how much quantity" 
                 required
                 value={quantity}
-                onChange={(e) => setQuantity(e.target.value)}/>
+                onChange={(e) => setQuantity(e.target.value)}/> <br />
 
                 <input type="number" 
                 placeholder="Case number"
                 value={caseNo}
-                onChange={(e) => setCaseNo(e.target.value)}/>
+                onChange={(e) => setCaseNo(e.target.value)}/><br />
                 
-                <button>Add Case</button>
+                <button>Add Case</button> <br />
 
 
             </form>

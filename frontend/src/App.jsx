@@ -7,6 +7,7 @@ import AddShelf from './pages/addShelf';
 import CaseNo from './pages/caseNumbers';
 import Modification from './pages/modifyPart';
 import AddCase from './pages/addCase';
+import "./css/buttons.css"
 
 function App() {
   return (

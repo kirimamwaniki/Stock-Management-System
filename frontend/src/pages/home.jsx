@@ -4,31 +4,76 @@ import InventoryList from "../components/inventoryList"
 import "../css/nav2.css"
 import { useEffect, useState } from "react";
 import axios from "axios";
+import * as XLSX from "xlsx";
 
 function Home() {
 
     const [products, setProducts] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
+    useEffect(() => {
 
-  useEffect(() => {
+        axios.get(
+        "http://127.0.0.1:8000/api/products/"
+        )
+        .then(response => {
+        setProducts(response.data);
+        })
+        .catch(error => {
+        console.log(error);
+        });
 
-    axios.get(
-      "http://127.0.0.1:8000/api/products/"
-    )
-    .then(response => {
-      setProducts(response.data);
-    })
-    .catch(error => {
-      console.log(error);
-    });
+    }, []);
 
-  }, []);
+    const filteredProducts = products.filter(
+    product =>
+        product.partNo
+            .toLowerCase()
+            .includes(searchTerm.toLowerCase())
+);
+
+
+    const exportToExcel = () => {
+
+        const worksheet = XLSX.utils.json_to_sheet(products);
+
+        const workbook = XLSX.utils.book_new();
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            worksheet,
+            "inventory"
+        )
+
+        XLSX.writeFile(
+            workbook,
+            "inventory.xlsx"
+        )
+    }
+
+
 
     return <div className="welcome">
-        <div className="wel">
+        <div className="header">
+
+            <form 
+            className="search-container" 
+            >
+                <input 
+                type="text" 
+                placeholder="Search product.. " 
+                className="search-input"
+                value={searchTerm}
+                onChange={ (e) => 
+                    setSearchTerm(e.target.value)
+                }
+                />
+            </form>
 
             <div className="buttons">
 
-                <button style={{marginRight: "10px"}}>
+                <button 
+                style={{marginRight: "10px"}}
+                onClick={exportToExcel}>
                         Export
                 </button> 
 
@@ -48,9 +93,9 @@ function Home() {
 
         <div className="table-data">
             <InventoryList
-        products={products}
-        setProducts={setProducts}
-    />
+                products={filteredProducts}
+                setProducts={setProducts}
+            />
         </div>
 
         <Link to="/caseNo">See case numbers</Link>

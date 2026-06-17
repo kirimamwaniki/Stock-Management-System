@@ -15,7 +15,9 @@ class partSerializer(serializers.ModelSerializer):
             'shelfNo',
             'floor',
             'dateReceived',
-            'quantity'
+            'quantity',
+            'description',
+            'brand'
         ]
 
 class shelfSerializer(serializers.ModelSerializer):

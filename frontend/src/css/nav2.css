@@ -1,14 +1,8 @@
-.wel{
+.header{
     color: #FFFFFF; /* High contrast crisp white for primary headers */
     font-weight: 600;
     letter-spacing: -0.5px;
     display: flex;
     justify-content: space-between;
     margin-bottom: 20px;
-}
-
-.filter-btns {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
 }

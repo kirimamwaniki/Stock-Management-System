@@ -22,17 +22,6 @@ function InventoryList ({products, setProducts}) {
 
     };
 
-   /* const handleFloorChange = (e) => {
-        const selectedfloor = e.target.value;
-
-        setFilteredProducts(
-                products.filter(
-                    product => product.floor === selectedfloor
-                )
-            );
-
-    }; */
-
     const deleteProduct = async (partNo) => {
 
         const confirmed = window.confirm(
@@ -78,7 +67,11 @@ function InventoryList ({products, setProducts}) {
                             <option value="">SHELF NO</option>
                             <Shelfdropdown />
                         </select>
-                    </th>
+                    </th> 
+
+                    <th>Description</th>
+
+                    <th>brand</th>
 
                     <th >Date Received</th>
                     
@@ -95,6 +88,8 @@ function InventoryList ({products, setProducts}) {
                     <tr key={product.partNo}>
                         <td>{product.partNo}</td>
                         <td>{product.shelfNo}</td>
+                        <td>{product.description}</td>
+                        <td>{product.brand}</td>
                         <td>{product.dateReceived}</td>
                         <td>{product.quantity}</td>
                         <td>{product.floor}</td>
@@ -128,9 +123,12 @@ function InventoryList ({products, setProducts}) {
                                 </button>
                                 <span className="tooltip-text">Delete</span>
                             </div>
+
                         </td>
+
                     </tr>
                 ))}
+
             </tbody>
         </table>
     </div>

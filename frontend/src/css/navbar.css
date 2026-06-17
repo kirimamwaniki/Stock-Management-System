@@ -1,34 +1,31 @@
-ul {
+ul{
   list-style-type: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #0f172a; /* Added a dark background so white text is visible */
-  /* Modern alignment fix */
-  display: flex;
-  align-items: center; 
-  justify-content: space-between; 
+  margin-bottom: 30px;
   border-bottom: 1px solid black;
-  margin-bottom: 50px;
+  background-color: #646a79;
 }
 
-ul li {
-  /* Removed float: left to let flexbox manage the space */
-  display: flex;
-  align-items: center;
-  height: 100%;
+ul li{
+  float: left;
 }
 
-ul li a {
+ul li .links{
   display: block;
-  color: white;
   text-align: center;
-  padding: 18px 16px; /* Slightly increased to match search container height */
+  padding: 14px 16px;
+  color: white;
   text-decoration: none;
 }
 
-ul li a:hover {
+ul li .links:hover:not(.active) {
   background-color: #111111;
+}
+
+ul li .links.active {
+  background-color: #0f172a;
 }
 
 /* --- Master Wrapper Component --- */
@@ -65,19 +62,3 @@ ul li a:hover {
   color: #64748B;                 /* Soft placeholder text gray */
 }
 
-/* --- Integrated Inline Button --- */
-.search-btn {
-  background-color: #6366F1;      /* Matching primary accent violet */
-  color: #FFFFFF;
-  border: none;
-  border-radius: 6px;             /* Slightly smaller corner curve to fit inner wall */
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.search-btn:hover {
-  background-color: #4F46E5;      /* Rich violet layer on hover */
-}
