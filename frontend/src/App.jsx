@@ -1,13 +1,15 @@
 import { Routes, Route } from 'react-router-dom';
 import React from 'react'
-import Navbar from './components/Navbar'
-import AddInventory from './pages/addInventory'
+import "./css/buttons.css";
+import Navbar from './components/Navbar';
+import AddInventory from './pages/addInventory';
 import Home from './pages/home';
 import AddShelf from './pages/addShelf';
 import CaseNo from './pages/caseNumbers';
 import Modification from './pages/modifyPart';
 import AddCase from './pages/addCase';
-import "./css/buttons.css"
+import Login from './pages/login';
+import ProtectedRoutes from './components/ProtectedRoute';
 
 function App() {
   return (
@@ -21,6 +23,15 @@ function App() {
           <Route path='/caseNo' element={<CaseNo />} />
           <Route path='/modify' element={<Modification />} />
           <Route path='/addCase' element={<AddCase />} />
+          <Route path='/login' element={<Login />} />
+          <Route
+            path="/"
+            element={
+                <ProtectedRoutes>
+                    <Home />
+                </ProtectedRoutes>
+            }
+          />
         </Routes>
       </main>
 

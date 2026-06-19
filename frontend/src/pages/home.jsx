@@ -3,7 +3,7 @@ import AddInventory from "./addInventory"
 import InventoryList from "../components/inventoryList"
 import "../css/nav2.css"
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api/axiosInstances";
 import * as XLSX from "xlsx";
 
 function Home() {
@@ -12,8 +12,18 @@ function Home() {
     const [searchTerm, setSearchTerm] = useState("");
     useEffect(() => {
 
-        axios.get(
-        "http://127.0.0.1:8000/api/products/"
+        const token = localStorage.getItem(
+            "access"
+        )
+
+        api.get(
+        "products/",
+            {
+                headers: {
+                    Authorization:
+                        `Bearer ${token}`
+                }
+            }
         )
         .then(response => {
         setProducts(response.data);
@@ -78,13 +88,17 @@ function Home() {
                 </button> 
 
                 <button style={{marginRight: "10px"}}> 
-                    <Link to="/addInventory" style={{textDecoration: "none"}}>
+                    <Link to="/addInventory" 
+                    style={{textDecoration: "none"}}
+                    className="btn-link">
                         Add Inventory
                     </Link>
                 </button>
                 
                 <button>
-                    <Link to="/addShelf" style={{textDecoration: "none"}}>
+                    <Link to="/addShelf" 
+                    style={{textDecoration: "none"}}
+                    className="btn-link">
                         Add Shelf
                     </Link>
                 </button>      

@@ -1,3 +1,5 @@
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import permission_classes
 from django.shortcuts import render
 from rest_framework.generics import *
 from .models import *
@@ -32,6 +34,7 @@ def test_api(response):
     )
 
 @api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
 def get_parts(request):
 
     if request.method == 'GET':
@@ -68,6 +71,7 @@ def get_parts(request):
     
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def get_caseNo(request):
 
     cases = case_no.objects.all()
@@ -105,6 +109,7 @@ def update_caseNo(request):
 
 
 @api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
 def get_shelf(request):
 
     shelves = shelf.objects.all()

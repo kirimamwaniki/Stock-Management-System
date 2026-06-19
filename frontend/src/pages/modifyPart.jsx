@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { useState } from "react";
 import "../css/modifyPart.css"
-import axios from "axios";
+import api from "../api/axiosInstances";
 import { useLocation } from "react-router-dom"; //recieve product
 import Shelfdropdown from "../components/shelfDropdown";
 
@@ -23,8 +23,8 @@ function Modification () {
 
         try {
 
-            const response = await axios.put(
-                `http://127.0.0.1:8000/api/products/${partNo}/`,
+            const response = await api.put(
+                `products/${partNo}/`,
                 {
                     partNo,
                     shelfNo,

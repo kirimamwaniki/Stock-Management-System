@@ -1,13 +1,20 @@
 import { Link } from "react-router-dom"
 import { useState, useEffect } from "react"
-import axios from "axios";
+import api from "../api/axiosInstances";
 import { useLocation } from "react-router-dom";
 import Modification from "./modifyPart";
 import Shelfdropdown from "../components/shelfDropdown";
+import "../css/head.css"
+
 
 function AddInventory (){
 
     const [products, setProducts] = useState([]);
+    const [partNo, setPartNo] = useState("");
+    const [shelfNo, setShelfNo] = useState("");
+    const [quantity, setQuantity] = useState("");
+    const [description, setDesc] = useState("");
+    const [brand, setBrand] = useState("");
 
     useEffect(() => {
 
@@ -39,11 +46,13 @@ function AddInventory (){
  
         try {
 
-            const response = await axios.post(
-                "http://127.0.0.1:8000/api/products/",
+            const response = await api.post(
+                "products/",
                 {
                     partNo,
                     quantity,
+                    brand,
+                    description,
                     shelfNo
                 }
             );
@@ -58,15 +67,15 @@ function AddInventory (){
 
         }
     };
-    const [partNo, setPartNo] = useState("");
-    const [shelfNo, setShelfNo] = useState("");
-    const [quantity, setQuantity] = useState("");
 
     return <div className="modify-container">
 
         <div className="centered-container">
 
-            <p>Add an Inventory</p>
+            <p className="heads"
+            >
+                <h2>Add an Inventory</h2>
+            </p>
                 <form className="modify-form" onSubmit={handleSubmit}>
                     <label htmlFor="part-no">Part Number</label>
                     <input 
@@ -88,6 +97,20 @@ function AddInventory (){
                     type="text" 
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
+                    /><br />
+
+                    <label htmlFor="Desc">Description</label>
+                    <input 
+                    type="text" 
+                    value={description}
+                    onChange={(e) => setDesc(e.target.value)}
+                    /><br />
+
+                    <label htmlFor="quantity">Brand</label>
+                    <input 
+                    type="text" 
+                    value={brand}
+                    onChange={(e) => setBrand(e.target.value)}
                     /><br />
 
                     <button type="submit"

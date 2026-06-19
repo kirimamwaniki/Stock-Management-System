@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import axios from "axios";
+import api from "../api/axiosInstances";
 
 
 function AddShelf () {
@@ -11,8 +11,8 @@ function AddShelf () {
 
         try {
 
-            const response = await axios.post(
-                "http://127.0.0.1:8000/api/shelf/",
+            const response = await api.post(
+                "shelf/",
                 {
                     shelfNo,
                     floor
@@ -36,7 +36,11 @@ function AddShelf () {
 
         <div className="centered-container">
 
-            <p>Add a shelf</p>
+            <p
+            className="heads"
+            >
+                <h2>add a shelf</h2>
+            </p>
             <form className="modify-form" onSubmit={handleSubmit}>
                 <label htmlFor="shelf-no">Shelf Number</label>
                 <input type="text" 

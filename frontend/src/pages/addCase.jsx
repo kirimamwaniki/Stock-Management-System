@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import axios from "axios"
+import api from "../api/axiosInstances";
 
 function AddCase() {
 
@@ -11,8 +11,8 @@ function AddCase() {
     //sets the values requested from the db to the state
     useEffect( () => {
 
-        axios.get(
-            "http://127.0.0.1:8000/api/products/"
+        api.get(
+            "products/"
         ) .then(response => {
             setProducts(response.data)
         }) .catch(error => {

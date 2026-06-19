@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api/axiosInstances";
 import { Link } from "react-router-dom";
 
 function CaseNo (){
@@ -9,7 +9,7 @@ function CaseNo (){
 
     useEffect(() => {
 
-        axios.get(
+        api.get(
         "http://127.0.0.1:8000/api/case/"
         )
         .then(response => {
@@ -23,26 +23,29 @@ function CaseNo (){
 
         const exportToExcel = () => {
     
-            const worksheet = XLSX.utils.json_to_sheet(products);
+            const worksheet = XLSX.utils.json_to_sheet(Case);
     
             const workbook = XLSX.utils.book_new();
     
             XLSX.utils.book_append_sheet(
                 workbook,
                 worksheet,
-                "inventory"
+                cases
             )
     
             XLSX.writeFile(
                 workbook,
-                "inventory.xlsx"
+                cases.xlsx
             )
         }
     
 
     return <div className="case-page">
 
-        <p>Case Numbers</p>
+        <p className="heads" 
+        >
+            <h2>Case Numbers</h2>
+        </p>
 
         <div className="header">
             <form 
@@ -63,7 +66,7 @@ function CaseNo (){
                 <button 
                 style={{marginRight: "10px"}}> 
                     <Link to="/AddCase"
-                    className="case-link">
+                    className="btn-link">
                         Add Case
                     </Link>
                 </button> 

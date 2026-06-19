@@ -45,6 +45,7 @@ p{
 .case-link {
     text-align: center;
     text-decoration: none;
+    color: white;
 }
 
 .case-link:hover {

@@ -3,6 +3,14 @@ import { NavLink } from "react-router-dom";
 
 
 function Navbar() {
+
+  const logout = () => {
+
+    localStorage.removeItem("access");
+    localStorage.removeItem("refresh");
+
+    window.location.href = "/login";
+  }
   return (
     <>
       <ul>
@@ -20,6 +28,10 @@ function Navbar() {
           }>
             Cases
           </NavLink>
+        </li>
+
+        <li style={{float: "right"}}>
+          <button onClick={logout}>Log out</button>
         </li>
 
       </ul>

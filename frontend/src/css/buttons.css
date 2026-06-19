@@ -13,3 +13,8 @@ button{
 button:hover{
   background-color: #4F46E5; 
 }
+
+.btn-link{
+  color: white;
+  text-decoration: none;
+}
