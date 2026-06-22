@@ -11,6 +11,7 @@ function Navbar() {
 
     window.location.href = "/login";
   }
+
   return (
     <>
       <ul>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../api/axiosInstances";
 
 function Shelfdropdown () {
 
@@ -7,8 +7,8 @@ function Shelfdropdown () {
 
     useEffect(() => {
 
-        axios.get(
-            "http://127.0.0.1:8000/api/shelf/"
+        api.get(
+            "/shelf/"
         )
         .then(response => {
             setShelf(response.data);

@@ -30,6 +30,10 @@ function Login (){
                 );
 
                 alert("Login successful");
+
+                window.location.href= "/";
+
+
             } catch(error) {
                 alert("wrong credencials")
                 console.log(error.response?.data);

@@ -18,7 +18,7 @@ function AddInventory (){
 
     useEffect(() => {
 
-        axios.get(
+        api.get(
         "http://127.0.0.1:8000/api/products/"
         )
         .then(response => {
