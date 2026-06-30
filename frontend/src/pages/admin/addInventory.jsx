@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom"
 import { useState, useEffect } from "react"
-import api from "../api/axiosInstances";
+import api from "../../api/axiosInstances";
 import { useLocation } from "react-router-dom";
 import Modification from "./modifyPart";
-import Shelfdropdown from "../components/shelfDropdown";
-import "../css/head.css"
+import Shelfdropdown from "../../components/shelfDropdown";
+import "../../css/head.css"
 
 
 function AddInventory (){

@@ -1,12 +1,15 @@
 table {
-  width: 100%;
+  align-self: center;
   border-collapse: separate; 
   border-spacing: 0;
   margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
   background-color: #111827; /* Deep card layout layer */
   border: 1px solid #1F2937;  /* Outer boundary border */
   border-radius: 8px;        /* Smooth, rounded table corners */
-  overflow: hidden;          /* Clips internal rows to the border radius */
+  overflow: hidden;
+  width: 90%;  
 }
 
 th {

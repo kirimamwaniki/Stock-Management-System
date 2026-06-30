@@ -28,6 +28,16 @@ class shelfSerializer(serializers.ModelSerializer):
 
 class caseSerializer(serializers.ModelSerializer):
 
+    description = serializers.CharField(
+        source = 'partNo.description',
+        read_only = True
+    )
+
+    brand = serializers.CharField(
+        source = 'partNo.brand',
+        read_only = True
+    )
+
     dateSupplied = serializers.DateTimeField(format="%Y-%m-%d", read_only=True)
 
     class Meta:
@@ -36,5 +46,7 @@ class caseSerializer(serializers.ModelSerializer):
             'caseNo',
             'partNo',
             'quantity',
-            'dateSupplied'
+            'dateSupplied',
+            'description',
+            'brand'
         ] 

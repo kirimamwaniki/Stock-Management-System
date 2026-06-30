@@ -1,5 +1,5 @@
 import { useState } from "react";
-import api from "../api/axiosInstances";
+import api from "../../api/axiosInstances";
 function Login (){
 
     const [username, setUsername] = useState("");
@@ -31,7 +31,7 @@ function Login (){
 
                 alert("Login successful");
 
-                window.location.href= "/";
+                window.location.href= "/Home";
 
 
             } catch(error) {

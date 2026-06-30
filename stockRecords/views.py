@@ -33,6 +33,18 @@ def test_api(response):
         }
     )
 
+@api_view(['GET'])
+def display_parts(request):
+    parts = part.objects.all()
+
+    serializer = partSerializer(
+        parts,
+        many = True
+    )
+
+    return Response(serializer.data)
+
+
 @api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated])
 def get_parts(request):
@@ -71,7 +83,6 @@ def get_parts(request):
     
 
 @api_view(['GET'])
-@permission_classes([IsAuthenticated])
 def get_caseNo(request):
 
     cases = case_no.objects.all()

@@ -1,0 +1,104 @@
+.main-div{
+    padding: 20px;
+    min-height: calc(100vh - 60px);
+    
+}
+
+.centered-div{
+    width: 100%;
+}
+
+p, th{
+    font-weight: 400;
+    font-size: large;
+    background-color: #0F172A;
+}
+
+.data-div{
+    background: rgb(55, 63, 88);
+    border: none;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15);
+
+}
+
+.nav-data{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px ;
+}
+
+
+.button{
+    display: flex;
+    gap: 10px;
+}
+
+.search-div{
+    padding: 0;
+    margin: 0 ;
+    height: 35px;
+    display: flex;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.search-icon{
+    padding-left: 15px;
+    border-radius: 15px;
+}
+
+
+.search-div input{
+    padding: 10px;
+    margin: 0;
+    border: none;
+    font-size: 14px;
+    width: 200px;
+    border-radius: 15px;
+    background-color: rgb(81, 95, 134);
+
+}
+
+.search-div input::placeholder{
+    color: #ffffff; 
+}
+
+.search-div input:focus{
+    border: none;
+    outline: none;
+    caret-color: #007bff;
+
+}
+
+.export{
+    background-color: rgb(112, 108, 108);
+    border: 1px solid rgb(55, 63, 88);
+    padding: 10px;
+    border-radius: 3px;
+    color: rgb(55, 63, 88);
+    transition: padding 0.1s ease;
+}
+
+.export:hover{
+    background-color: rgb(32, 40, 63);
+    color: white;
+}
+
+.export:active{
+    padding: 5px;
+}
+
+.inventory{
+    background-color: blue  ;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 3px;
+}
+

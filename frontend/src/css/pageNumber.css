@@ -1,0 +1,36 @@
+.pagination {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.pagination button {
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+}
+
+.pagination button.active {
+    background-color: rgb(55, 63, 88);
+    color: white;
+}
+
+.next, .previous{
+    background-color: white;
+    border: 1px solid blue;
+    padding: 10px;
+    border-radius: 3px;
+    color: rgb(55, 63, 88);
+    transition: padding 0.1s ease;
+}
+
+.next:hover, .previous:hover{
+    background-color: rgb(32, 40, 63);
+    color: white;
+}
+
+.next:active, .previous:active{
+    padding: 5px;
+    font-size: 14px;
+}

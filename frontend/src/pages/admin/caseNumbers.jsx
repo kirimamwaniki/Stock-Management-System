@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import api from "../api/axiosInstances";
+import api from "../../api/axiosInstances";
 import { Link } from "react-router-dom";
+import Navbar from '../../components/Navbar';
+
 
 function CaseNo (){
 
@@ -41,7 +43,7 @@ function CaseNo (){
     
 
     return <div className="case-page">
-
+        <Navbar />
         <p className="heads" 
         >
             <h2>Case Numbers</h2>

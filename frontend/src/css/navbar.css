@@ -30,37 +30,45 @@ ul li .links.active {
   background-color: #0f172a;
 }
 
-/* --- Master Wrapper Component --- */
-.search-container {
-  display: flex;
-  align-items: center;
-  background-color: #1E293B;      
-  border: 1px solid #334155;      
-  border-radius: 8px;             
-  padding: 3px;                   
-  width: 320px;                   
-  margin-right: 16px; /* Gives spacing from the right edge of the screen */
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+.right-corner{
+  float: right;
+  height: 100%;
+  overflow: hidden;
+  margin-top: auto;
+  margin-right: 10px;
 }
 
-/* Focused operational state */
-.search-container:focus-within {
-  border-color: #6366F1;          /* Changes border to active indigo on click */
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); /* Soft visual glow halo */
+.profile-dropdown{
+  float: left;
+    background-color: white;
+    width: 50px;
+    border-radius: 50%;
+    transition: width 0.1s ease;
+    border: none;
+    cursor: pointer;
 }
 
-/* --- Inline Input Formatting --- */
-.search-input {
-  flex: 1;                        /* Allows the field to fill up available space */
-  background: transparent;        /* Strips original box color layers */
-  border: none;                   /* Erases internal box outlines completely */
-  outline: none;                  /* Prevents browser-default click boxes */
-  color: #FFFFFF;                 /* Clear white type font */
-  font-size: 14px;
-  padding: 6px 12px;
+.profile-dropdown:active{
+    width: 45px;
 }
 
-.search-input::placeholder {
-  color: #64748B;                 /* Soft placeholder text gray */
+img{
+    width: 100%;
+    height: 100%;
 }
 
+.tooltip-cont {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}

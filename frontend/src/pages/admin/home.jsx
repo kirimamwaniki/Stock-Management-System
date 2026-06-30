@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom"
 import AddInventory from "./addInventory"
-import InventoryList from "../components/inventoryList"
-import "../css/nav2.css"
+import InventoryList from "../../components/inventoryList"
+import "../../css/nav2.css"
 import { useEffect, useState } from "react";
-import api from "../api/axiosInstances";
+import api from "../../api/axiosInstances";
 import * as XLSX from "xlsx";
+import profileIcon from "../../assets/profile.png";
+import Navbar from '../../components/Navbar';
 
 function Home() {
+
 
     const [products, setProducts] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
@@ -63,6 +66,7 @@ function Home() {
 
 
     return <div className="welcome">
+        <Navbar />
         <div className="header">
 
             <form 
@@ -112,7 +116,6 @@ function Home() {
             />
         </div>
 
-        <Link to="/caseNo">See case numbers</Link>
     </div>
 }
 
