@@ -1,4 +1,4 @@
-import "../css/inventoryList.css"
+import "../css/table.css"
 import { Link } from "react-router-dom"
 import Shelfdropdown from "./shelfDropdown"
 import axios from "axios"
@@ -95,19 +95,25 @@ function InventoryList ({products, setProducts}) {
                         <td>{product.floor}</td>
                         <td>
                             <div className="tooltip-container">
-                                <button style={{ marginRight: "10px" }}>
-                                    <Link 
+                                <Link 
                                     to="/modify" 
                                     state={{product}}
                                     style={{textDecoration: "none"}}
                                     >
-                                        ✏️</Link>
+                                <button 
+                                className="action-btn"
+                                style={{ marginRight: "10px" }}>
+                                        ✏️
                                 </button>
+                                </Link>
                                 <span className="tooltip-text">Modify</span>
                             </div>
                             
-                            <div class style={{ marginRight: "10px" }}Name="tooltip-container">
+                            <div
+                            style={{ marginRight: "10px" }}
+                            className="tooltip-container">
                                 <button
+                                className="action-btn"
                                     onClick={() => deleteProduct(product.partNo)}
                                 >
                                     🗑️

@@ -7,24 +7,7 @@ from .serializers import *
 from django.http import JsonResponse
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
-from rest_framework import serializers
 
-
-class partListView(ListAPIView):
-    queryset = part.objects.all()
-
-    serializer_class = partSerializer
-
-class shelfListView(ListAPIView):
-    queryset = shelf.objects.all()
-
-    serializer_class = shelfSerializer
-# Create your views here.
-
-class caseListView(ListAPIView):
-    queryset = case_no.objects.all()
-
-    serializer_class = caseSerializer
 
 def test_api(response):
     return JsonResponse(
@@ -32,6 +15,16 @@ def test_api(response):
             "message" : "Hello from Django"
         }
     )
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def get_user(request):
+
+    return Response({
+        "username": request.user.username,
+        "role": request.user.Profile.role
+    })
+
 
 @api_view(['GET'])
 def display_parts(request):
@@ -48,6 +41,12 @@ def display_parts(request):
 @api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated])
 def get_parts(request):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
 
     if request.method == 'GET':
 
@@ -95,7 +94,14 @@ def get_caseNo(request):
     return Response(serializer.data)
 
 @api_view(['POST'])
+@permission_classes([IsAuthenticated])
 def update_caseNo(request):
+
+    if request.user.Profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
 
     serializer = caseSerializer(
         data = request.data
@@ -122,6 +128,12 @@ def update_caseNo(request):
 @api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated])
 def get_shelf(request):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
 
     shelves = shelf.objects.all()
 
@@ -155,7 +167,14 @@ def get_shelf(request):
         )
 
 @api_view(['PUT', 'PATCH'])
+@permission_classes([IsAuthenticated])
 def update_part(request, pk):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
 
     try:
         part_obj = part.objects.get(partNo = pk)
@@ -179,7 +198,14 @@ def update_part(request, pk):
     )
 
 @api_view(['DELETE'])
+@permission_classes([IsAuthenticated])
 def delete_part(request, pk):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
 
     try:
         part_obj = part.objects.get(partNo = pk)

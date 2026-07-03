@@ -1,14 +1,14 @@
 .main-div{
     padding: 20px;
     min-height: calc(100vh - 60px);
-    
+    margin-left: 60px;
 }
 
 .centered-div{
     width: 100%;
 }
 
-p, th{
+.centered-div p, th{
     font-weight: 400;
     font-size: large;
     background-color: #0F172A;
@@ -53,14 +53,14 @@ p, th{
     border-radius: 15px;
 }
 
-
+ 
 .search-div input{
     padding: 10px;
     margin: 0;
     border: none;
     font-size: 14px;
     width: 200px;
-    border-radius: 15px;
+    border-radius: 8px;
     background-color: rgb(81, 95, 134);
 
 }
@@ -77,17 +77,18 @@ p, th{
 }
 
 .export{
-    background-color: rgb(112, 108, 108);
-    border: 1px solid rgb(55, 63, 88);
+    background-color: blue;
     padding: 10px;
-    border-radius: 3px;
-    color: rgb(55, 63, 88);
+    border-radius: 5px;
+    box-shadow: 0px 1px 5px blue;
+    color: white;
     transition: padding 0.1s ease;
 }
 
 .export:hover{
     background-color: rgb(32, 40, 63);
     color: white;
+    box-shadow: 0px 1px 5px rgb(32, 40, 63);
 }
 
 .export:active{

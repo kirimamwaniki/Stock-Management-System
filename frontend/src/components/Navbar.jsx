@@ -1,8 +1,9 @@
 import "../css/navbar.css";
 import { useState } from "react";
-import profileIcon from "../assets/profile.png";
+import profileLink from "../assets/profile.png";
 import { NavLink } from "react-router-dom";
-
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faUser } from "@fortawesome/free-solid-svg-icons";
 
 function Navbar() {
 
@@ -16,45 +17,37 @@ function Navbar() {
   }
 
   return (
-    <>
-      <ul>
+    <div className="navigation">
+      <nav>
         <div className="left-side">
-          <li>
             <NavLink to="/Home" className={({ isActive }) =>
               isActive ? "links active" : "links"
             }>
               Home
             </NavLink>
-          </li>
 
-          <li>
             <NavLink to="/caseNo" className={({ isActive }) =>
               isActive ? "links active" : "links"
             }>
               Cases
             </NavLink>
-          </li>
         </div>
 
-            <li className="right-corner">
-              <div className="tooltip-cont">
-                <img
-                    src={profileIcon}
-                    alt=""
-                    className="profile-dropdown"
-                    onClick={() => setOpen(!open)}
-                />
+        <div className="right-corner">
+          <div className="tooltip-cont">
+            <FontAwesomeIcon icon={faUser} className="profile-picture"/>
 
-                {open && (
-                    <div className="dropdown-menu">
-                        <button onClick={logout}>Log out</button>
-                    </div>
-                )}
-            </div>
-            </li>
+            {open && (
+                <div className="dropdown-menu">
+                    <button onClick={logout}>Log out</button>
+                </div>
+            )}
+          </div>
 
-      </ul>
-    </>
+        </div>
+
+      </nav>
+    </div>
   );
 }
 

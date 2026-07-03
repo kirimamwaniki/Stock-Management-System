@@ -1,25 +1,4 @@
-.modify-container {
-    border-radius: 5px;
-    display: grid;
-    width: auto;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 15px;
-}
-
-.centered-container {
-    display: grid;
-    background-color: #1E293B;      /* Sleek dark slate tint */
-    border: 1px solid #334155;      /* Subtle border boundary line */
-    border-radius: 8px;             /* Perfectly rounded corners */
-    padding: 3px;                   /* Inner cushion around the button */
-    width: 320px; 
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 10px #0c1420;
-}
-
-p{
+.modify-form p{
     text-align: center;
 }
 
@@ -86,11 +65,11 @@ p{
     background-color: #1e2530;   
 }
 
-select{
+.modify-form select{
     padding: 6px;
     border-radius: 5px;
 }
 
-select:active{
+.modify-form select:active{
     border: none;
 }

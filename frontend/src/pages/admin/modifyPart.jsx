@@ -45,11 +45,9 @@ function Modification () {
 
     return <div className="modify-container">
 
-        <div className="centered-container">
-
-            <p style={{fontWeight: "bold"}}>Modify for {partNo}</p>
-            
+        <div className="centered-container">            
             <form action="" className="modify-form" onSubmit={handleSubmit}>
+                <p style={{fontWeight: "bold"}}>Modify for {partNo}</p>
 
                 <label htmlFor="quantity-input">
                     Add quantity

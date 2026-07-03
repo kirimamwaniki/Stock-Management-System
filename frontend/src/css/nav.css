@@ -1,0 +1,39 @@
+.top-navbar{
+    height:60px;
+  background:white;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+  padding: 0;
+} 
+
+.top-navbar{
+    display: block;
+  text-align: center;
+  padding: 14px;
+  text-decoration: none;
+  color:#3454d1;
+  font-weight:600;
+}
+
+.Left-corner{
+    float: left;
+    height: 100%;
+}
+
+.home-cont{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-picture{
+    width:42px;
+    height:42px;
+    height: 100%;
+    width: 100%;
+    background-color: white;
+}

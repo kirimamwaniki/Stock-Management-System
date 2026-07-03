@@ -1,11 +1,14 @@
-:root {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-  color-scheme: light dark;
-  color: #E2E8F0;
-  background-color: #0F172A;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+:root {
+  background:#EEF2FF;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;

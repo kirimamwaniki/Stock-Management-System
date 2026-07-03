@@ -32,33 +32,29 @@ function AddShelf () {
     const [shelfNo, addShelfNo] = useState("")
     const [floor, addFloor] = useState("")
 
-    return <div className="modify-container">
-
-        <div className="centered-container">
-
-            <p
-            className="heads"
-            >
-                <h2>add a shelf</h2>
-            </p>
-            <form className="modify-form" onSubmit={handleSubmit}>
-                <label htmlFor="shelf-no">Shelf Number</label>
+    return <div className="form-page">
+        <div className="shape shape1"></div>
+        <div className="shape shape2"></div>
+        <div className="shape shape3"></div>
+            <form className="official-form" onSubmit={handleSubmit}>
+                <h4>
+                    ADD SHELF NUMBER
+                </h4>
                 <input type="text" 
+                placeholder="Shelf Number"
                     value={shelfNo}
                     onChange={(e) => addShelfNo(e.target.value)}
-                /> <br />
+                /> 
                 
-                <label htmlFor="floor">Floor</label>
                 <input type="text" 
+                    placeholder="floor number"
                     value={floor}
                     onChange={(e) => addFloor(e.target.value)}
-                /> <br />
+                /> 
 
                 <button type="submit"
                 style={{marginBottom: "15px"}}>Add Shelf</button>
             </form>
-        </div>
-
         
     </div>
 } 

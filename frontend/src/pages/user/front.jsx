@@ -3,7 +3,10 @@ import "../../css/homepage.css";
 import "../../css/pageNumber.css";
 import axios from "axios"
 import { useState, useEffect } from "react";
-import Navbar from "../../components/Navbar";
+import Nav from "../../components/Nav";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+
 
 function HomePage(){
 
@@ -45,97 +48,100 @@ function HomePage(){
     }
 
     return(
-        <section>
-            <Navbar />
-            <div className="main-div">
-
-                <div className="centered-div">
-                    <p>PRODUCTS</p>
-
-                    <div className="data-div">
-
-                        <div className="nav-data">
-                            <div className="search-div">
-                                
-                                <input type="text" 
-                                value={searchTerm}
-                                onChange={
-                                    (e) =>{
-                                        setSearchTerm(e.target.value);
-                                        setCurrentPage(1);
-                                }}
-                                placeholder="search item per part no .."/>
-                            </div>
-
-                            <div className="button">
-                                <button className="export">
-                                    EXPORT
-                                </button>
-                                
-                            </div>
-                        </div>
-
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Part No</th>
-                                    <th>Shelf No</th>
-                                    <th>Floor</th>
-                                    <th>Description</th>
-                                    <th>Brand</th>
-                                    <th>quantity</th>
-
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                {currentRecords.map( (product) => (
-                                    <tr>
-                                    <td>{product.partNo}</td>
-                                    <td>{product.shelfNo}</td>
-                                    <td>{product.floor}</td>
-                                    <td>{product.description}</td>
-                                    <td>{product.brand}</td>
-                                    <td>{product.quantity}</td>
-                                </tr>
-                                ))}
-                                
-                            </tbody>
-                        </table>
-
-                        <div className="pagination">
-                            <button
-                                disabled={currentPage === 1}
-                                onClick={() => setCurrentPage(currentPage - 1)}
-                                className="previous"
-                            >
-                                Previous
-                            </button>
-
-                            {pageNumbers.map((page) => (
-                                <button
-                                    key={page}
-                                    className={currentPage === page ? "active" : ""}
-                                    onClick={() => setCurrentPage(page)}
-                                >
-                                    {page}
-                                </button>
-                            ))}
-
-                            <button
-                            className="next"
-                            disabled={currentPage === totalPages}
-                            onClick={() => setCurrentPage(currentPage + 1)}
-                            >
-                                Next
-                            </button>
-                        </div>
-
-                    </div>
+        <>
+        <Nav/>
+        <div className="inventory-page">
+            <div className="page-header">
+                <div>
+                    <h1>Inventory</h1>
+                    <p>View products and stock.</p>
+                </div>
+                
+                <div className="header-buttons">
+                    <button className="secondary-btn">
+                        EXPORT
+                    </button>                            
                 </div>
             </div>
+                
 
-        </section>
+            <div className="inventory-card">
+
+                <div className="inventory-top">
+
+                    <div className="search-box">
+                        <FontAwesomeIcon icon={faMagnifyingGlass} />
+                        <input type="text" 
+                        value={searchTerm}
+                        onChange={
+                            (e) =>{
+                                setSearchTerm(e.target.value);
+                                setCurrentPage(1);
+                        }}
+                        placeholder="search item per part no .."/>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Part No</th>
+                            <th>Shelf No</th>
+                            <th>Floor</th>
+                            <th>Description</th>
+                            <th>Brand</th>
+                            <th>quantity</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {currentRecords.map( (product) => (
+                            <tr>
+                            <td>{product.partNo}</td>
+                            <td>{product.shelfNo}</td>
+                            <td>{product.floor}</td>
+                            <td>{product.description}</td>
+                            <td>{product.brand}</td>
+                            <td>{product.quantity}</td>
+                        </tr>
+                        ))}
+                        
+                    </tbody>
+                </table>
+
+                <div className="pagination">
+                    <button
+                        disabled={currentPage === 1}
+                        onClick={() => setCurrentPage(currentPage - 1)}
+                        className="previous"
+                    >
+                        Previous
+                    </button>
+
+                    {pageNumbers.map((page) => (
+                        <button
+                            key={page}
+                            className={currentPage === page ? "active" : ""}
+                            onClick={() => setCurrentPage(page)}
+                        >
+                            {page}
+                        </button>
+                    ))}
+
+                    <button
+                    className="next"
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                    >
+                        Next
+                    </button>
+                </div>
+            </div>       
+        </div>
+
+
+        </>
     )
 }
 

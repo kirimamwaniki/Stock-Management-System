@@ -1,0 +1,125 @@
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#17233f;
+}
+
+thead th{
+    color:white;
+    padding:18px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+}
+
+tbody td{
+    padding:18px;
+    text-align:center;
+}
+
+tbody tr:nth-child(odd){
+    background:white;
+}
+
+tbody tr:nth-child(even){
+    background:#f8faff;
+}
+
+tbody tr{
+    transition:.2s;
+}
+
+tbody tr:hover{
+    background:#eef4ff;
+}
+
+tbody tr{
+    border-bottom:1px solid #eceff5;
+}
+
+.Shelf-filter{
+  border: none;
+  
+  background-color: transparent;
+  
+  color: #9CA3AF;            /* Light gray text for structural headers */
+  
+  font-weight: 600;
+  
+  font-size: 13px;
+  
+  margin: 0;
+
+  transition: all 0.3s ease;
+}
+
+.Shelf-filter:focus{
+  border: none;
+  outline: none;
+}
+
+option{
+  background-color: #111827;
+  
+  border-radius: 5px;
+}
+
+.action-btn{
+    width:40px;
+    height:40px;
+    border:none;
+    border-radius:10px;
+    background:#f3f6fb;
+    cursor:pointer;
+    margin-right:8px;
+    transition:.2s;
+}
+
+.action-btn:hover{
+    background:#3454d1;
+    transform:translateY(-2px);
+}
+
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* 2. Hide the tooltip text by default and set up fade animation */
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  width: 150px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 8px 12px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Positions it just above the button */
+  left: 50%;
+  transform: translateX(-50%); /* Centers the tooltip perfectly */
+  transition: opacity 0.3s ease;
+}
+
+/* 3. Add a little arrow pointing to the button */
+.tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%; /* At the bottom of the tooltip */
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}
+
+/* 4. Show the tooltip when the user hovers over the container */
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}

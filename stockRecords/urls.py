@@ -16,6 +16,11 @@ urlpatterns = [
     ),
 
     path(
+        "user/",
+        get_user
+    ),
+
+    path(
         "productList/",
         display_parts
     ),

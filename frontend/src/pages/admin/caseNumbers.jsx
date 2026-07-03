@@ -1,7 +1,10 @@
+import "../../css/caseNumbers.css";
 import { useEffect, useState } from "react";
 import api from "../../api/axiosInstances";
 import { Link } from "react-router-dom";
 import Navbar from '../../components/Navbar';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 
 
 function CaseNo (){
@@ -42,74 +45,84 @@ function CaseNo (){
         }
     
 
-    return <div className="case-page">
-        <Navbar />
-        <p className="heads" 
-        >
-            <h2>Case Numbers</h2>
-        </p>
+    return(
+    <>
+    <Navbar />
+    <div className="case-page">
 
-        <div className="header">
-            <form 
-            className="search-container" 
-            >
-                <input 
-                type="text" 
-                placeholder="Search product.. " 
-                className="search-input"
-                value={searchTerm}
-                onChange={ (e) => 
-                    setSearchTerm(e.target.value)
-                }
-                />
-            </form> 
+        <div className="case-header">
 
-            <div className="buttons">
+            <div>
+                <h1>Case Numbers</h1>
+                <p>Manage case numbers for parts.</p>
+            </div>
+
+            <div className="case-buttons">
                 <button 
-                style={{marginRight: "10px"}}> 
-                    <Link to="/AddCase"
-                    className="btn-link">
-                        Add Case
-                    </Link>
-                </button> 
-
-                <button 
+                className="secondary-btn"
                 style={{marginRight: "10px"}}
                 onClick={exportToExcel}>
                     Export
                 </button> 
 
+                <Link to="/AddCase"
+                className="btn-link">
+                <button 
+                className="primary-btn"
+                style={{marginRight: "10px"}}> 
+                        Add Case
+                    
+                </button> </Link>
+
             </div>
         </div>
+        
+        <div className="case-card">
+            <div className="card-top">
+                <div className="search-box">
+                    <FontAwesomeIcon icon={faMagnifyingGlass} />
 
-        <table className="Case-table" >
-            
-            <thead>
-                <tr >
-                    <th >Part No</th>
+                    <input 
+                    type="text" 
+                    placeholder="Search product.. " 
+                    className="search-input"
+                    value={searchTerm}
+                    onChange={ (e) => 
+                        setSearchTerm(e.target.value)
+                    }
+                    />
 
-                    <th >Date supplied</th>
-                    
-                    <th >Quantity</th>
+                </div>
+            </div>
+            <table className="Case-table" >
+                
+                <thead>
+                    <tr >
+                        <th >Part No</th>
 
-                    <th>Case No</th>
-                    
-                </tr>
-            </thead>
+                        <th >Date supplied</th>
+                        
+                        <th >Quantity</th>
 
-            <tbody>
-                {Case.map((Case) => (
-                    <tr key={Case.partNo}>
-                        <td>{Case.partNo}</td>
-                        <td>{Case.dateSupplied}</td>
-                        <td>{Case.quantity}</td>
-                        <td>{Case.caseNo}</td>
+                        <th>Case No</th>
+                        
                     </tr>
-                ))}
-            </tbody>
-        </table>
-    </div>
+                </thead>
 
+                <tbody>
+                    {Case.map((Case) => (
+                        <tr key={Case.partNo}>
+                            <td>{Case.partNo}</td>
+                            <td>{Case.dateSupplied}</td>
+                            <td>{Case.quantity}</td>
+                            <td>{Case.caseNo}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </>)
 }
 
 export default CaseNo

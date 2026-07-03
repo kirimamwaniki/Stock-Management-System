@@ -1,0 +1,76 @@
+.form-page{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #6d88e8,
+        #7390ef
+    );
+
+    position:relative;
+    overflow:hidden;
+}
+
+.official-form{
+    width:700px;
+
+    background:linear-gradient(
+        145deg,
+        #294bcf,
+        #3051d4
+    );
+
+    border-radius:15px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding: 15px;
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.25);
+}
+
+.official-form input, .official-form select{
+    width:260px;
+
+    margin:8px;
+
+    padding:10px;
+
+    background:transparent;
+
+    border:1px solid rgba(255,255,255,.5);
+
+    color:white;
+}
+
+.official-form input::placeholder,
+.official-form select{
+    color:#d9d9d9;
+
+}
+
+.official-form button{
+    width:260px;
+
+    padding:10px;
+
+    margin-top:15px;
+
+    background:white;
+
+    color: #294bcf;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-weight:bold;
+    
+    border-radius: 5px;
+}

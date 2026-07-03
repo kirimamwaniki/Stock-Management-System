@@ -17,17 +17,18 @@
 }
 
 .next, .previous{
-    background-color: white;
-    border: 1px solid blue;
+    background-color: blue;
     padding: 10px;
-    border-radius: 3px;
-    color: rgb(55, 63, 88);
+    border-radius: 5px;
+    color: white;
     transition: padding 0.1s ease;
+    box-shadow: 0px 1px 5px blue;
 }
 
 .next:hover, .previous:hover{
     background-color: rgb(32, 40, 63);
     color: white;
+    box-shadow: 0px 1px 5px rgb(32, 40, 63);
 }
 
 .next:active, .previous:active{

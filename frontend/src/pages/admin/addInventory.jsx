@@ -4,7 +4,8 @@ import api from "../../api/axiosInstances";
 import { useLocation } from "react-router-dom";
 import Modification from "./modifyPart";
 import Shelfdropdown from "../../components/shelfDropdown";
-import "../../css/head.css"
+import "../../css/head.css";
+import "../../css/addInventory.css"
 
 
 function AddInventory (){
@@ -68,56 +69,53 @@ function AddInventory (){
         }
     };
 
-    return <div className="modify-container">
+    return <div className="form-page">
+        <div className="shape shape1"></div>
+        <div className="shape shape2"></div>
+        <div className="shape shape3"></div>
 
-        <div className="centered-container">
+        <form className="official-form" onSubmit={handleSubmit}>
+            <h4>ADD A PART NUMBER</h4>
+            <input 
+            id="part-no"
+            type="text" 
+            placeholder="part Number"
+            value={partNo}
+            onChange={(e) => setPartNo(e.target.value)}/>
 
-            <p className="heads"
-            >
-                <h2>Add an Inventory</h2>
-            </p>
-                <form className="modify-form" onSubmit={handleSubmit}>
-                    <label htmlFor="part-no">Part Number</label>
-                    <input 
-                    type="text" 
-                    value={partNo}
-                    onChange={(e) => setPartNo(e.target.value)} 
-                    /> <br />
+            <select 
+            name="" id="shelf-no"
+            value={shelfNo}
+            onChange={(e) => setShelfNo(e.target.value)}>
+                <option value="shelf No">Select shelf no</option>
+                <Shelfdropdown />
+            </select>
 
-                    <select 
-                    name="" id=""
-                    value={shelfNo}
-                    onChange={(e) => setShelfNo(e.target.value)}>
-                        <option value="shelf No">Select shelf no</option>
-                        <Shelfdropdown />
-                    </select> <br />
+            <input 
+            placeholder="quantity"
+            type="text" 
+            value={quantity}
+            onChange={(e) => setQuantity(e.target.value)}
+            /><br />
 
-                    <label htmlFor="quantity">Quantity</label>
-                    <input 
-                    type="text" 
-                    value={quantity}
-                    onChange={(e) => setQuantity(e.target.value)}
-                    /><br />
+            <input 
+            placeholder="description"
+            type="text" 
+            value={description}
+            onChange={(e) => setDesc(e.target.value)}
+            /><br />
 
-                    <label htmlFor="Desc">Description</label>
-                    <input 
-                    type="text" 
-                    value={description}
-                    onChange={(e) => setDesc(e.target.value)}
-                    /><br />
+            <input 
+            placeholder="brand"
+            type="text" 
+            value={brand}
+            onChange={(e) => setBrand(e.target.value)}
+            /><br />
 
-                    <label htmlFor="quantity">Brand</label>
-                    <input 
-                    type="text" 
-                    value={brand}
-                    onChange={(e) => setBrand(e.target.value)}
-                    /><br />
+            <button type="submit"
+            style={{marginBottom: "10px"}}>Add record</button>
+        </form>
 
-                    <button type="submit"
-                    style={{marginBottom: "10px"}}>Add record</button>
-                </form>
-
-        </div>
     </div>
 
 }

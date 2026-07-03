@@ -1,0 +1,43 @@
+.case-page{
+    min-height:100vh;
+    background:#eef3fb;
+    padding: 40px;
+}
+
+.case-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.case-header h1{
+    margin:0;
+    font-size:34px;
+    color:#1d3557;
+    font-weight:700;
+}
+
+.case-header p{
+    margin-top:8px;
+    color:#6c757d;
+}
+
+.case-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.case-card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.case-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}

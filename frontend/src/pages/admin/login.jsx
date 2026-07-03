@@ -1,5 +1,8 @@
 import { useState } from "react";
 import api from "../../api/axiosInstances";
+import "../../css/container.css";
+import "../../css/login.css"
+import axios from "axios";
 function Login (){
 
     const [username, setUsername] = useState("");
@@ -29,6 +32,9 @@ function Login (){
                     response.data.refresh
                 );
 
+                const userResponse = await api.get("user/")
+                localStorage.setItem("role", userResponse.data.role);
+                       
                 alert("Login successful");
 
                 window.location.href= "/Home";
@@ -40,36 +46,35 @@ function Login (){
             }
     };
 
-    return <div className="modify-container">
+    return(
+        <div className="login-page">
+            <div className="shape shape1"></div>
+            <div className="shape shape2"></div>
+            <div className="shape shape3"></div>
 
-        <div className="centered-container">
+                <form onSubmit={handleSubmit} className="login-card">
+                    <h4>WELCOME</h4>
+                    <input type="text" 
+                    placeholder="Username" 
+                    value={username}
+                    onChange={(e) =>
+                        setUsername(e.target.value)
+                    }/>
 
-            <form onSubmit={handleSubmit}>
-                <input
-                type="text"
-                placeholder="Username"
-                value={username}
-                onChange={(e) =>
-                    setUsername(e.target.value)
-                }
-                />
-
-                <input
-                    type="password"
+                    <input type="password" 
                     placeholder="Password"
                     value={password}
                     onChange={(e) =>
                         setPassword(e.target.value)
-                    }
-                />
+                    } />
 
-                <button type="submit">
-                    Login
-                </button>
+                    <button type="submit">
+                        LOGIN
+                    </button>
+                </form>
 
-            </form>
         </div>
-    </div>
+    )
 
 }
 
