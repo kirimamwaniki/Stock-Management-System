@@ -1,50 +1,54 @@
+import "../../css/login.css"
+import "../../css/container.css";
 import { useState } from "react";
 import api from "../../api/axiosInstances";
-import "../../css/container.css";
-import "../../css/login.css"
 import axios from "axios";
+import logo from "../../assets/symphony.jpeg"
+
 function Login (){
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
+    
     const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        e.preventDefault();
+    try {
 
-            try{
+        console.log("Logging in...");
 
-                const response = await api.post(
-                    "token/",
-                    {
-                        username,
-                        password
-                    }
-                )
+        const response = await api.post("token/", {
+            username,
+            password
+        });
 
-                localStorage.setItem(
-                    "access",
-                    response.data.access
-                );
+        console.log("Login response:", response.data);
 
-                localStorage.setItem(
-                    "refresh",
-                    response.data.refresh
-                );
+        localStorage.setItem("access", response.data.access);
+        localStorage.setItem("refresh", response.data.refresh);
 
-                const userResponse = await api.get("user/")
-                localStorage.setItem("role", userResponse.data.role);
-                       
-                alert("Login successful");
+        console.log("Fetching user...");
 
-                window.location.href= "/Home";
+        const userResponse = await api.get("user/");
 
+        console.log("User response:", userResponse.data);
 
-            } catch(error) {
-                alert("wrong credencials")
-                console.log(error.response?.data);
-            }
-    };
+        localStorage.setItem("role", userResponse.data.role);
+
+        alert("Login successful");
+
+        window.location.href = "/Home";
+
+    } catch (error) {
+
+        alert("wrong password or credentials");
+        console.log("ERROR:");
+        console.log(error.response);
+        console.log(error.response?.data);
+
+    }
+};
 
     return(
         <div className="login-page">
@@ -53,7 +57,9 @@ function Login (){
             <div className="shape shape3"></div>
 
                 <form onSubmit={handleSubmit} className="login-card">
-                    <h4>WELCOME</h4>
+                    <img src={logo} alt="symphony logo" 
+                    className="logo"/>
+
                     <input type="text" 
                     placeholder="Username" 
                     value={username}
@@ -77,5 +83,5 @@ function Login (){
     )
 
 }
-
+  
 export default Login

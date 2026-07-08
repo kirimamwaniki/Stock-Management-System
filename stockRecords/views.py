@@ -19,10 +19,12 @@ def test_api(response):
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def get_user(request):
-
+    print("Authenticated user:", request.user)
+    print("Authenticated:", request.user.is_authenticated)
+    
     return Response({
         "username": request.user.username,
-        "role": request.user.Profile.role
+        "role": request.user.profile.role
     })
 
 

@@ -2,6 +2,8 @@
   height:60px;
   background:white;
   box-shadow:0 2px 10px rgba(0,0,0,.08);
+  justify-content: space-between;
+  display: flex;
 }
 
 .links{
@@ -27,8 +29,15 @@
 }
 
 .left-side{
-  height: 100%;
   float: left;
+}
+
+.Logo{
+  height: 50px;
+}
+
+.middle-side{
+  height: 100%;
 }
 
 .right-corner{
@@ -37,39 +46,59 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
+  overflow: visible;
   margin-top: auto;
   margin-right: 10px;
 }
 
-.profile-picture{
-    width:42px;
-    height:42px;
-    height: 100%;
-    width: 100%;
-    border-radius:50%;
-    background-color: white;
-}
-
 .tooltip-cont {
-    border:1px solid rgb(15, 15, 15);
-    width:42px;
-    height:42px;
-    border-radius:50%;
+    height:100%;
     position: relative;
     display: inline-block;
-    overflow: hidden;
+    overflow: visible;
     justify-content: center;
     align-items: center;
 }
 
+.profile-picture{
+    height: 100%;
+    font-size:22px;
+    color:#3454d1;
+    cursor:pointer;
+    transition: all 0.3s ease;
+}
+
+.profile-picture:active{
+  height: 90%;
+}
+
 .dropdown-menu {
-    position: absolute;
-    top: 60px;
-    right: 0;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    top:48px;
+    right:0;
+    min-width:60px;
+    background:transparent;
+    border: none;
+    border-radius:8px;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+    z-index:1000;
+}
+
+.dropdown-menu button{
+  background:#3454d1;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.2s;
+}
+
+.dropdown-menu button:hover{
+  background:#2747c5;
+}
+
+.dropdown-menu button:active{
+  background:#f4f4f7;
+  color: #2747c5;
 }

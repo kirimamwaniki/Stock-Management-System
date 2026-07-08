@@ -51,7 +51,7 @@ function InventoryList ({products, setProducts}) {
         }
     };
 
-    return <div className="inventory-page">
+    return <>
 
         <table className="inventory-table" >
             
@@ -128,7 +128,7 @@ function InventoryList ({products, setProducts}) {
 
             </tbody>
         </table>
-    </div>
+    </>
 }
 
 export default InventoryList
