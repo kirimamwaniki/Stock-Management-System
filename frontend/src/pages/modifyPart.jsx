@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom"
 import { useState } from "react";
-import "../../css/modifyPart.css"
-import api from "../../api/axiosInstances";
+import "../css/modifyPart.css"
+import api from "../api/axiosInstances";
 import { useLocation } from "react-router-dom"; //recieve product
-import Shelfdropdown from "../../components/shelfDropdown";
+import Shelfdropdown from "../components/shelfDropdown";
 
 function Modification () {
 

@@ -1,15 +1,13 @@
 import { Routes, Route } from 'react-router-dom';
-import React from 'react'
-import AddInventory from './pages/admin/addInventory';
-import Home from './pages/admin/home';
-import AddShelf from './pages/admin/addShelf';
-import CaseNo from './pages/admin/caseNumbers';
-import Modification from './pages/admin/modifyPart';
-import AddCase from './pages/admin/addCase';
-import Login from './pages/admin/login';
+import React from 'react';
+import AddInventory from './pages/addInventory';
+import Home from './pages/home';
+import AddShelf from './pages/addShelf';
+import CaseNo from './pages/caseNumbers';
+import Modification from './pages/modifyPart';
+import AddCase from './pages/addCase';
+import Login from './pages/login';
 import ProtectedRoutes from './components/ProtectedRoute';
-import HomePage from './pages/staff/front';
-import CasePage from './pages/staff/casePage';
 
 function App() {
   return (
@@ -48,15 +46,6 @@ function App() {
             </ProtectedRoutes>
             } />
             
-
-          <Route path='/welcome' element={
-              <HomePage />
-            } />
-
-          <Route path='/cases' element={
-              <CasePage />
-            } />
-
           <Route path="/Home"
             element={
                 <ProtectedRoutes>

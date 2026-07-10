@@ -1,9 +1,9 @@
-import "../../css/login.css"
-import "../../css/container.css";
+import "../css/login.css"
+import "../css/container.css";
 import { useState } from "react";
-import api from "../../api/axiosInstances";
+import api from "../api/axiosInstances";
 import axios from "axios";
-import logo from "../../assets/symphony.jpeg"
+import logo from "../assets/symphony.jpeg"
 
 function Login (){
 
@@ -42,6 +42,7 @@ function Login (){
 
     } catch (error) {
 
+        e.preventDefault();
         alert("wrong password or credentials");
         console.log("ERROR:");
         console.log(error.response);

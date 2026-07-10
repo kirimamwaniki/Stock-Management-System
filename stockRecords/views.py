@@ -43,13 +43,6 @@ def display_parts(request):
 @api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated])
 def get_parts(request):
-
-    if request.user.profile.role != "admin":
-        return Response(
-            {"error": "Not authorised"},
-            status=403
-        )
-
     if request.method == 'GET':
 
         parts = part.objects.all()
@@ -123,9 +116,6 @@ def update_caseNo(request):
         serializer.errors,
         status=400
     )
-
-
-
 
 @api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated])
@@ -224,3 +214,11 @@ def delete_part(request, pk):
         "part deleted successfully",
         status=204
     )
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def auth_test(request):
+    print("Reached")
+    return Response({
+        "user": request.user.username
+    })

@@ -1,15 +1,18 @@
-import "../css/table.css"
-import { Link } from "react-router-dom"
-import Shelfdropdown from "./shelfDropdown"
-import axios from "axios"
-import { useState } from "react"
-import AddCase from "../pages/admin/addCase"
+import "../css/table.css";
+import { Link } from "react-router-dom";
+import Shelfdropdown from "./shelfDropdown";
+import axios from "axios";
+import { useState } from "react";
+import AddCase from "../pages/addCase";
+import api from "../api/axiosInstances";
 
 
 
 function InventoryList ({products, setProducts}) {
 
     const [filteredProducts, setFilteredProducts] = useState([]);
+
+    const role = localStorage.getItem("role");
 
     const handleShelfChange = (e) => {
         const selectedShelf = e.target.value;
@@ -32,8 +35,8 @@ function InventoryList ({products, setProducts}) {
 
         try {
 
-            await axios.delete(
-                `http://127.0.0.1:8000/api/delete/${partNo}/`
+            await api.delete(
+                `/delete/${partNo}/`
             );
 
             setProducts(
@@ -79,7 +82,9 @@ function InventoryList ({products, setProducts}) {
                     
                     <th >Floor</th>
                     
+                    {role === "admin" && (
                     <th> actions</th>
+                    )}
                 </tr>
             </thead>
 
@@ -93,6 +98,8 @@ function InventoryList ({products, setProducts}) {
                         <td>{product.dateReceived}</td>
                         <td>{product.quantity}</td>
                         <td>{product.floor}</td>
+
+                        {role === "admin" && (
                         <td>
                             <div className="tooltip-container">
                                 <Link 
@@ -100,14 +107,14 @@ function InventoryList ({products, setProducts}) {
                                     state={{product}}
                                     style={{textDecoration: "none"}}
                                     >
-                                <button 
-                                className="action-btn"
-                                style={{ marginRight: "10px" }}>
-                                        ✏️
-                                </button>
+                                    <button 
+                                    className="action-btn"
+                                    style={{ marginRight: "10px" }}>
+                                            ✏️
+                                    </button>
                                 </Link>
                                 <span className="tooltip-text">Modify</span>
-                            </div>
+                            </div> 
                             
                             <div
                             style={{ marginRight: "10px" }}
@@ -122,6 +129,7 @@ function InventoryList ({products, setProducts}) {
                             </div>
 
                         </td>
+                        )}
 
                     </tr>
                 ))}

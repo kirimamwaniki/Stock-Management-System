@@ -59,6 +59,11 @@
     color:white;
 }
 
+.secondary-btn:active,
+.primary-btn:active{
+    padding: 14px 24px;
+}
+
 .inventory-card{
     background:white;
     border-radius:18px;
@@ -77,14 +82,17 @@
     display: flex;
     position:relative;
     width:340px;
+    border:1px solid #d9dce5;
+    border-radius:12px;
+
 }
 
 .search-box input{
     width:100%;
     height:45px;
-    border:1px solid #d9dce5;
-    border-radius:12px;
     padding-left:50px;
+    border: none;
+    border-radius:12px;
     font-size:15px;
     outline:none;
     transition:.2s;
@@ -95,7 +103,7 @@
     box-shadow:0 0 0 3px rgba(52,84,209,.15);
 }
 
-.search-box img{
+.img{
     position:absolute;
     left:16px;
     top:50%;
