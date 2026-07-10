@@ -222,3 +222,29 @@ def auth_test(request):
     return Response({
         "user": request.user.username
     })
+
+@api_view(["DELETE"])
+@permission_classes([IsAuthenticated])
+def delete_case (request, pk):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error: not authorised"},
+            status=403
+        )
+    
+    try:
+        case_obj = case_no.objects.get(caseNo = pk)
+
+    except part.DoesNotExist:
+        return Response(
+            "Part not found",
+            status=404
+        )
+    
+    case_obj.delete()
+
+    return Response(
+        "case deleted successfuly",
+        status = 204
+    )

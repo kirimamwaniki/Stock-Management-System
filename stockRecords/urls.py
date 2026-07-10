@@ -55,5 +55,5 @@ urlpatterns = [
         delete_part
     ),
 
-    path("auth-test/", auth_test),
+    path("Delete/", delete_case),
 ]

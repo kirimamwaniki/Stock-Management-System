@@ -14,7 +14,7 @@ function CaseNo (){
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
 
-    const role = localStorage.getItem("access");
+    const role = localStorage.getItem("role");
 
     const recordsPerPage = 5;
 
@@ -73,10 +73,10 @@ function CaseNo (){
         )
     };
 
-    const deleteProduct = async (partNo) => {
+    const deleteProduct = async (caseNo) => {
 
         const confirmed = window.confirm(
-            `Delete ${partNo}?`
+            `Delete ${caseNo}?`
         );
 
         if (!confirmed) return;
@@ -84,12 +84,12 @@ function CaseNo (){
         try {
 
             await api.delete(
-                `/delete/${partNo}/`
+                `/Delete/${caseNo}/`
             );
 
-            setProducts(
-                products.filter(
-                    product => product.partNo !== partNo
+            setCases(
+                Case.filter(
+                    product => product.caseNo !== caseNo
                 )
             );
 
@@ -162,13 +162,13 @@ function CaseNo (){
                 
                 <thead>
                     <tr >
-                        <th >Part No</th>
+                        <th >Case No</th>
+
+                        <th>Part No</th>
 
                         <th >Date supplied</th>
                         
                         <th >Quantity</th>
-
-                        <th>Case No</th>
                         
                         {role === "admin" && (
                         <th> actions</th>
@@ -177,36 +177,21 @@ function CaseNo (){
                 </thead>
 
                 <tbody>
-                    {Case.map((Case) => (
-                        <tr key={Case.partNo}>
-                            <td>{Case.partNo}</td>
-                            <td>{Case.dateSupplied}</td>
-                            <td>{Case.quantity}</td>
-                            <td>{Case.caseNo}</td>
+                    {currentRecords.map((item) => (
+                        <tr key={item.caseNo}>
+                            <td>{item.caseNo}</td>
+                            <td>{item.partNo}</td>
+                            <td>{item.dateSupplied}</td>
+                            <td>{item.quantity}</td>
 
                             {role === "admin" && (
                             <td>
-                                <div className="tooltip-container">
-                                    <Link 
-                                        to="/modify" 
-                                        state={{product}}
-                                        style={{textDecoration: "none"}}
-                                        >
-                                        <button 
-                                        className="action-btn"
-                                        style={{ marginRight: "10px" }}>
-                                                ✏️
-                                        </button>
-                                    </Link>
-                                    <span className="tooltip-text">Modify</span>
-                                </div> 
-                                
                                 <div
                                 style={{ marginRight: "10px" }}
                                 className="tooltip-container">
                                     <button
                                     className="action-btn"
-                                        onClick={() => deleteProduct(product.partNo)}
+                                        onClick={() => deleteProduct(item.caseNo)}
                                     >
                                         🗑️
                                     </button>
