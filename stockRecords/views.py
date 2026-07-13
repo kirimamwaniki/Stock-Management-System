@@ -27,19 +27,6 @@ def get_user(request):
         "role": request.user.profile.role
     })
 
-
-@api_view(['GET'])
-def display_parts(request):
-    parts = part.objects.all()
-
-    serializer = partSerializer(
-        parts,
-        many = True
-    )
-
-    return Response(serializer.data)
-
-
 @api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated])
 def get_parts(request):
@@ -54,7 +41,16 @@ def get_parts(request):
 
         return Response(serializer.data)
 
-    elif request.method == 'POST':
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def post_part(request):
+    if request.user.profile.role != 'admin':
+        return Response(
+            {"error: not authorised"},
+            status=403
+        )
+
+    if request.method == 'POST':
 
         serializer = partSerializer(
             data=request.data
@@ -214,14 +210,6 @@ def delete_part(request, pk):
         "part deleted successfully",
         status=204
     )
-
-@api_view(["GET"])
-@permission_classes([IsAuthenticated])
-def auth_test(request):
-    print("Reached")
-    return Response({
-        "user": request.user.username
-    })
 
 @api_view(["DELETE"])
 @permission_classes([IsAuthenticated])

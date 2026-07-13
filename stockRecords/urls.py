@@ -21,14 +21,15 @@ urlpatterns = [
     ),
 
     path(
-        "productList/",
-        display_parts
-    ),
-
-    path(
         "products/",
         get_parts
     ),
+
+    path("part/",
+        post_part
+    ),
+
+
     path("shelf/", 
          get_shelf
         ),

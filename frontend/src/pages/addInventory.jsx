@@ -48,7 +48,7 @@ function AddInventory (){
         try {
 
             const response = await api.post(
-                "products/",
+                "part/",
                 {
                     partNo,
                     quantity,

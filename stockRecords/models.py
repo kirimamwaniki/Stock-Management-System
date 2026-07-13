@@ -37,14 +37,20 @@ class part(models.Model):
     description = models.CharField(max_length=255, blank=True)
     brand = models.CharField(max_length=255, blank=True)
 
-
+class Floor (models.Model):
+    floor_no = models.IntegerField(primary_key=True)
+    location_ID = models.CharField(max_length=50)
 
 class case_no (models.Model):
     caseNo = models.IntegerField(primary_key=True, unique=True)
     partNo = models.ForeignKey(
         part,
         on_delete=models.CASCADE,
-        related_name="cases"
+    )
+    floor_no = models.ForeignKey(
+        Floor,
+        on_delete=models.CASCADE,
+        default=1
     )
     dateSupplied = models.DateTimeField(auto_now_add=True)
     quantity = models.IntegerField(default=0)
