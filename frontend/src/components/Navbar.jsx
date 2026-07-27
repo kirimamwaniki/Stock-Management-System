@@ -41,6 +41,12 @@ function Navbar() {
             }>
               Cases
             </NavLink>
+
+            <NavLink to="/Compartments" className={({ isActive }) =>
+              isActive ? "links active" : "links"
+            }>
+              Compartments
+            </NavLink>
         </div>
 
         <div className="right-corner">

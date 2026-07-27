@@ -20,7 +20,7 @@ function AddInventory (){
     useEffect(() => {
 
         api.get(
-        "http://127.0.0.1:8000/api/products/"
+        "products/"
         )
         .then(response => {
         setProducts(response.data);

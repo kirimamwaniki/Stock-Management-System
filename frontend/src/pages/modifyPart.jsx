@@ -24,7 +24,7 @@ function Modification () {
         try {
 
             const response = await api.put(
-                `products/${partNo}/`,
+                `product/${partNo}/`,
                 {
                     partNo,
                     shelfNo,

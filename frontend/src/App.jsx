@@ -8,21 +8,32 @@ import Modification from './pages/modifyPart';
 import AddCase from './pages/addCase';
 import Login from './pages/login';
 import ProtectedRoutes from './components/ProtectedRoute';
+import Compartments from './pages/compartments';
+import FloorPage from './pages/floorPage';
 
 function App() {
   return (
     <div>
       <main className='main-content'>
         <Routes>
-          <Route path='/Login' element={<Login />} />
+          <Route path='/Login' element={<Login />} 
+          />
 
+          <Route 
+            path='/Compartments' element={< Compartments />}
+          />
+
+          <Route 
+          path='/floor/:floor_no' element={<FloorPage />}
+          />
+          
           <Route path='/addInventory' element={
             <ProtectedRoutes>
               <AddInventory/>
             </ProtectedRoutes>
             }/>
 
-          <Route path='/addShelf' element={
+          <Route path='/addShelf/:floor_no' element={
             <ProtectedRoutes>
             <AddShelf /> 
             </ProtectedRoutes>

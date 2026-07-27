@@ -21,7 +21,7 @@ function CaseNo (){
     useEffect(() => {
 
         api.get(
-        "http://127.0.0.1:8000/api/case/"
+        "case/"
         )
         .then(response => {
         setCases(response.data);

@@ -27,12 +27,12 @@ def get_user(request):
         "role": request.user.profile.role
     })
 
-@api_view(['GET', 'POST'])
-@permission_classes([IsAuthenticated])
+#parts
+@api_view(['GET'])
 def get_parts(request):
     if request.method == 'GET':
 
-        parts = part.objects.all()
+        parts = Part.objects.all()
 
         serializer = partSerializer(
             parts,
@@ -71,11 +71,70 @@ def post_part(request):
             status=400
         )
     
+@api_view(['PUT', 'PATCH'])
+@permission_classes([IsAuthenticated])
+def update_part(request, pk):
 
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
+
+    try:
+        part_obj = Part.objects.get(partNo = pk)
+
+    except Part.DoesNotExist:
+        return Response (status=404)
+    
+    serializer = partSerializer(
+        part_obj,
+        data = request.data,
+        partial = (request.method == 'PATCH')
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+
+    return Response(
+        serializer.errors,
+        status=400
+    )
+
+@api_view(['DELETE'])
+@permission_classes([IsAuthenticated])
+def delete_part(request, pk):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
+
+    try:
+        part_obj = Part.objects.get(partNo = pk)
+
+    except Part.DoesNotExist:
+        return Response(
+            "Part not found",
+            status=404
+        )
+    
+    part_obj.delete()
+
+    return Response(
+        "part deleted successfully",
+        status=204
+    )
+
+
+
+# Cases
 @api_view(['GET'])
 def get_caseNo(request):
 
-    cases = case_no.objects.all()
+    cases = Case_no.objects.all()
 
     serializer = caseSerializer(
         cases,
@@ -113,6 +172,34 @@ def update_caseNo(request):
         status=400
     )
 
+@api_view(["DELETE"])
+@permission_classes([IsAuthenticated])
+def delete_case (request, pk):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error: not authorised"},
+            status=403
+        )
+    
+    try:
+        case_obj = Case_no.objects.get(caseNo = pk)
+
+    except Part.DoesNotExist:
+        return Response(
+            "Part not found",
+            status=404
+        )
+    
+    case_obj.delete()
+
+    return Response(
+        "case deleted successfuly",
+        status = 204
+    )
+
+
+#Shelves
 @api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated])
 def get_shelf(request):
@@ -123,7 +210,7 @@ def get_shelf(request):
             status=403
         )
 
-    shelves = shelf.objects.all()
+    shelves = Shelf.objects.all()
 
     if request.method == 'GET':
         serializer = shelfSerializer(
@@ -133,8 +220,17 @@ def get_shelf(request):
 
         return Response(serializer.data)
     
-    elif request.method == 'POST':
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def post_shelf(request):
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
 
+    if request.method == 'POST':
+    
         serializer = shelfSerializer(
             data = request.data
         )
@@ -154,85 +250,49 @@ def get_shelf(request):
             status=400
         )
 
-@api_view(['PUT', 'PATCH'])
-@permission_classes([IsAuthenticated])
-def update_part(request, pk):
-
-    if request.user.profile.role != "admin":
-        return Response(
-            {"error": "Not authorised"},
-            status=403
-        )
-
-    try:
-        part_obj = part.objects.get(partNo = pk)
-
-    except part.DoesNotExist:
-        return Response (status=404)
-    
-    serializer = partSerializer(
-        part_obj,
-        data = request.data,
-        partial = (request.method == 'PATCH')
-    )
-
-    if serializer.is_valid():
-        serializer.save()
-        return Response(serializer.data)
-
-    return Response(
-        serializer.errors,
-        status=400
-    )
-
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
-def delete_part(request, pk):
-
-    if request.user.profile.role != "admin":
-        return Response(
-            {"error": "Not authorised"},
-            status=403
-        )
-
-    try:
-        part_obj = part.objects.get(partNo = pk)
-
-    except part.DoesNotExist:
-        return Response(
-            "Part not found",
-            status=404
-        )
+def delete_shelf(request, shelf):
     
-    part_obj.delete()
-
-    return Response(
-        "part deleted successfully",
-        status=204
-    )
-
-@api_view(["DELETE"])
-@permission_classes([IsAuthenticated])
-def delete_case (request, pk):
-
     if request.user.profile.role != "admin":
         return Response(
             {"error: not authorised"},
             status=403
         )
-    
-    try:
-        case_obj = case_no.objects.get(caseNo = pk)
 
-    except part.DoesNotExist:
+    try:
+        shelf_obj = Shelf.objects.get(shelfNo = shelf)
+
+    except Shelf.DoesNotExist:
         return Response(
             "Part not found",
             status=404
         )
-    
-    case_obj.delete()
+
+    shelf_obj.delete()
 
     return Response(
-        "case deleted successfuly",
+        "shelf deleted successfuly",
         status = 204
     )
+
+#floors
+@api_view(["GET"])
+def get_floor(request):
+    
+    floor = Floor.objects.all()
+
+    if request.method == "GET":
+        serializer = floorSerializer(
+            floor,
+            many=True
+        )
+
+        return Response(serializer.data)
+
+@api_view(["GET"])
+def get_floorShelves(request, floor_no):
+    
+    floor = get_object_or_404(Floor, floor_no=floor_no)
+    serializer = floorSerializer(floor)
+    return Response(serializer.data)

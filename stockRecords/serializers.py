@@ -3,16 +3,21 @@ from .models import *
 
 class partSerializer(serializers.ModelSerializer):
     floor = serializers.IntegerField(
-        source='shelfNo.floor',
+        source='shelfNo.floor_no.floor_no',
         read_only=True
+    )
+
+    shelf_ID = serializers.CharField(
+        source = 'shelfNo.shelf_ID',
+        read_only = True
     )
 
     dateReceived = serializers.DateTimeField(format="%Y-%m-%d", read_only=True)
     class Meta:
-        model = part
+        model = Part
         fields = [
             'partNo',
-            'shelfNo',
+            'shelf_ID',
             'floor',
             'dateReceived',
             'quantity',
@@ -21,10 +26,34 @@ class partSerializer(serializers.ModelSerializer):
         ]
 
 class shelfSerializer(serializers.ModelSerializer):
+    parts_count = serializers.SerializerMethodField()
 
     class Meta:
-        model = shelf
-        fields = "__all__"   
+        model = Shelf
+        fields = [
+            'shelfNo',
+            'shelf_ID',
+            'parts_count',
+            'floor_no'
+        ] 
+
+    def get_parts_count(self, obj):
+        return obj.part_set.count()
+
+class floorSerializer(serializers.ModelSerializer):
+    shelves = shelfSerializer(
+        source="shelf_set",
+        many=True,
+        read_only=True
+    )
+    
+    class Meta:
+        model = Floor
+        fields = [
+            'floor_no',
+            'location_ID',
+            'shelves'
+        ]
 
 class caseSerializer(serializers.ModelSerializer):
 
@@ -41,7 +70,7 @@ class caseSerializer(serializers.ModelSerializer):
     dateSupplied = serializers.DateTimeField(format="%Y-%m-%d", read_only=True)
 
     class Meta:
-        model = case_no
+        model = Case_no
         fields = [
             'caseNo',
             'partNo',

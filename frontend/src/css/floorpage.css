@@ -1,0 +1,22 @@
+.floor-page{
+    min-height:100vh;
+    background:#eef3fb;
+    padding: 40px;
+}
+
+.floor-card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.floor-top{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.floor-table tbody td{
+    padding: 5px;
+}

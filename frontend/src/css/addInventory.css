@@ -74,3 +74,23 @@
     
     border-radius: 5px;
 }
+
+.submit-btn{
+    background:white;
+    color:rgb(60, 111, 221);
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.2s;
+}
+
+.submit-btn:hover{
+    background: #d9d9d9;
+    color: #294bcf;
+}
+
+.submit-btn:active{
+    padding: 5px;
+}

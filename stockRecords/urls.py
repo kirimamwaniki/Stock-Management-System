@@ -6,6 +6,9 @@ from rest_framework_simplejwt.views import (
 )
 
 urlpatterns = [
+    path("test/", test_api),
+
+    #token
     path(
         'token/',
         TokenObtainPairView.as_view(),
@@ -20,6 +23,8 @@ urlpatterns = [
         get_user
     ),
 
+
+#part
     path(
         "products/",
         get_parts
@@ -29,11 +34,41 @@ urlpatterns = [
         post_part
     ),
 
+    path(
+    "product/<str:pk>/",
+    update_part
+    ),
 
-    path("shelf/", 
-         get_shelf
+    path(
+        "delete/<str:pk>/",
+        delete_part
+    ),
+
+
+
+#floor
+    path("floor/",
+        get_floor
+    ),
+
+    path("floor/<int:floor_no>",
+            get_floorShelves
         ),
 
+
+#shelves
+    path("shelf/", 
+         get_shelf
+    ),
+
+    path("postShelf/",
+         post_shelf),
+
+    path("deleteShelf/<str:shelf>/",
+         delete_shelf),
+
+
+#cases
     path(
         "case/", 
         get_caseNo
@@ -44,17 +79,5 @@ urlpatterns = [
         update_caseNo
     ),
         
-    path("test/", test_api),
-
-    path(
-    "products/<str:pk>/",
-    update_part
-    ),
-
-    path(
-        "delete/<str:pk>/",
-        delete_part
-    ),
-
-    path("Delete/", delete_case),
+    path("Delete/<int:pk>", delete_case),
 ]
