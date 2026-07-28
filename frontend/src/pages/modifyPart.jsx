@@ -2,20 +2,18 @@ import { Link } from "react-router-dom"
 import { useState } from "react";
 import "../css/modifyPart.css"
 import api from "../api/axiosInstances";
-import { useLocation } from "react-router-dom"; //recieve product
 import Shelfdropdown from "../components/shelfDropdown";
 
-function Modification () {
-
-    //receive product details
-    const location = useLocation();
-    const product = location.state?.product;
-
-    //initial records in the field
+function Modification ({
+    product,
+    onClose,
+    setProducts
+}) {    //initial records in the field
     const [partNo, setPartNo] = useState(product?.partNo || "");
     const [quantity, setQuantity] = useState(product?.quantity || "");
     const [shelfNo, setShelfNo] = useState(product?.shelfNo || "");
-
+    const [dateReceived, setDateReceived] = useState(product?.dateReceived || "");
+    const [floor_no, setFloorNo] = useState(product?.floor || "");
     //submit modification details
     const handleSubmit = async (e) => {
 
@@ -28,12 +26,16 @@ function Modification () {
                 {
                     partNo,
                     shelfNo,
-                    quantity
+                    quantity,
+                    dateReceived
                 }
             );
 
+            const updated = await api.get("products/");
+            setProducts(updated.data);
             alert("updated record successfuly")
             console.log(response.data);
+            onClose();
 
         } catch(error) {
 
@@ -43,38 +45,55 @@ function Modification () {
     }; 
 
 
-    return <div className="modify-container">
+    return(
+        <div className="modal-overlay">
+                <div className="shape shape1"></div>
+                <div className="shape shape2"></div>
+                <div className="shape shape3"></div>
+                
+                <form action="" className="modify-form" onSubmit={handleSubmit}>
+                    
+                    <h4>MODIFY FOR: {partNo}</h4>
 
-        <div className="centered-container">            
-            <form action="" className="modify-form" onSubmit={handleSubmit}>
-                <p style={{fontWeight: "bold"}}>Modify for {partNo}</p>
+                    <label htmlFor="quantity-input">
+                        Add quantity
+                    </label>
+                    <input type="text" 
+                    value={quantity}
+                    onChange={(e) => setQuantity(e.target.value)}
+                    />
 
-                <label htmlFor="quantity-input">
-                    Add quantity
-                </label>
-                <input type="text" 
-                className="quantity-input"
-                value={quantity}
-                onChange={(e) => setQuantity(e.target.value)}
-                />
+                    <select name="" 
+                    value={shelfNo}
+                    onChange={(e) => setShelfNo(e.target.value)}
+                    >
+                        <option value="Shelf">Select Shelf</option>
+                        <Shelfdropdown 
+                        floorNo={floor_no}/>
+                    </select>
 
-                <select name="" 
-                className="shelf"
-                value={shelfNo}
-                onChange={(e) => setShelfNo(e.target.value)}
-                >
-                    <option value="Shelf">Select Shelf</option>
-                    <Shelfdropdown />
-                </select>
+                    <input type="date" 
+                    value={dateReceived}
+                    onChange={(e) =>
+                        setDateReceived(e.target.value)
+                    }/>
 
-                <button className="modify-btn">Modify part</button>
-            </form>
+                    <button
+                    type="submit"
+                    >Modify part</button>
 
-            <Link className="case-link"> <i> Add a case</i></Link>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                    >
+                        Cancel
+                    </button>
 
-            
+                    <Link className="case-link"> <i> ADD A CASE</i></Link>
+                </form>
+
         </div>
-    </div>
+    )
 
 }
 

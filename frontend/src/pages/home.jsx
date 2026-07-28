@@ -1,15 +1,20 @@
 import "../css/home.css";
-import "../css/pageNumber.css"
+import "../css/pageNumber.css";
+
+import profileIcon from "../assets/profile.png";
+
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import * as XLSX from "xlsx";
+
+import Navbar from '../components/Navbar';
 import AddInventory from "./addInventory";
 import InventoryList from "../components/inventoryList";
+import Modification from "./modifyPart";
 import api from "../api/axiosInstances";
-import profileIcon from "../assets/profile.png";
-import Navbar from '../components/Navbar';
-import { useEffect, useState } from "react";
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
-import * as XLSX from "xlsx";
  
 
 function Home() {
@@ -17,11 +22,13 @@ function Home() {
 
     const [products, setProducts] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
-    const [currentPage, setCurrentPage] = useState(1);
+    const [showModal, setShowModal] = useState(false);
+    const [selectedProduct, setSelectedProduct] = useState(null);
+    const [showModalAdd, setShowModalAdd] = useState(false);
+
 
     const role = localStorage.getItem("role");
 
-    const recordsPerPage = 5;
 
     useEffect(() => {
 
@@ -47,27 +54,13 @@ function Home() {
 
     }, []);
 
+
     const filteredProducts = products.filter(
-    product =>
-        product.partNo
-            .toLowerCase()
-            .includes(searchTerm.toLowerCase())
-);
-
-    const lastIndex = currentPage * recordsPerPage;
-    const firstIndex = lastIndex - recordsPerPage;
-
-    const currentRecords = filteredProducts.slice(firstIndex, lastIndex);
-
-    const totalPages = Math.ceil(
-        filteredProducts.length / recordsPerPage
+        product =>
+            product.partNo
+                .toLowerCase()
+                .includes(searchTerm.toLowerCase())
     );
-
-    const pageNumbers = [];
-
-    for (let i = 1; i <= totalPages; i++) {
-        pageNumbers.push(i);
-    }
 
 
     const exportToExcel = () => {
@@ -111,25 +104,20 @@ function Home() {
                 </button>
 
                 {role === "admin" && (
-                    <Link to="/addInventory" 
-                    style={{textDecoration: "none"}}
-                    style={{marginRight: "10px"}}
-                    className="btn-link">
-                    <button className="primary-btn">
+                    <button className="primary-btn"
+                    onClick={() => {
+                        setShowModalAdd(true);
+                    }}>
                         + Add Inventory
                     </button>
-                    </Link>
                 )}
 
-                {role === "admin" && (   
-                    <Link to="/addShelf" 
-                    style={{textDecoration: "none"}}
-                    className="btn-link">
-                    <button className="secondary-btn">
-                        + Add Shelf
-                    </button>
-                    </Link>
+                {showModalAdd && (
+                <AddInventory
+                    onClose={() => setShowModalAdd(false)} 
+                />
                 )}
+
             </div>
 
         </div>
@@ -157,35 +145,17 @@ function Home() {
             <InventoryList
                 products={filteredProducts}
                 setProducts={setProducts}
+                setShowModal={setShowModal}
+                setSelectedProduct={setSelectedProduct} 
             />
 
-            <div className="pagination">
-                <button
-                    disabled={currentPage === 1}
-                    onClick={() => setCurrentPage(currentPage - 1)}
-                    className="previous"
-                >
-                    Previous
-                </button>
-
-                {pageNumbers.map((page) => (
-                    <button
-                        key={page}
-                        className={currentPage === page ? "active" : ""}
-                        onClick={() => setCurrentPage(page)}
-                    >
-                        {page}
-                    </button>
-                ))}
-
-                <button
-                className="next"
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage(currentPage + 1)}
-                >
-                    Next
-                </button>
-            </div>
+            {showModal && (
+            <Modification
+                product={selectedProduct}
+                onClose={() => setShowModal(false)}
+                setProducts={setProducts}
+            />
+            )}
 
         </div>
 

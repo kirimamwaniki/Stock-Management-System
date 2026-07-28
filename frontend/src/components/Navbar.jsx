@@ -1,15 +1,32 @@
 import "../css/navbar.css";
-import { useState, useRef, useEffect } from "react";
-import profileLink from "../assets/profile.png";
-import { Navigate, NavLink, replace } from "react-router-dom";
+import { useState, useEffect } from "react";
+import {  NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser } from "@fortawesome/free-solid-svg-icons";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/symphony.jpeg";
+import api from "../api/axiosInstances";
 
 function Navbar() {
 
   const [open, setOpen] = useState(false);
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+
+    api.get("user/")
+    .then((response) => {
+
+      setUser(response.data);
+
+    })
+    .catch((error) => {
+
+      console.log(error);
+
+    });
+
+}, []);
 
   const navigate = useNavigate();
   const logout = () => {
@@ -50,22 +67,40 @@ function Navbar() {
         </div>
 
         <div className="right-corner">
+
+          {user && (
+            <div className="user-info">
+              <span className="username">
+                {user.username}
+              </span>
+
+              <span className="role">
+                {user.role}
+              </span>
+            </div>
+          )}
+
           <div className="tooltip-cont">
-            <FontAwesomeIcon icon={faUser} 
-            className="profile-picture"
-            onClick={ () => 
-              setOpen(prev => !prev)
-            }/>
+
+            <FontAwesomeIcon
+              icon={faUser}
+              className="profile-picture"
+              onClick={() => setOpen(prev => !prev)}
+            />
 
             {open && (
-                <div className="dropdown-menu">
-                    <button onClick={logout}>Log out</button>
-                </div>
+              <div className="dropdown-menu">
+
+                <button onClick={logout}>
+                  Log out
+                </button>
+
+              </div>
             )}
+
           </div>
 
         </div>
-
       </nav>
     </div>
   );

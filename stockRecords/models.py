@@ -1,3 +1,4 @@
+from django.utils import timezone
 from django.contrib.auth.models import User
 from django.db import models
 from django.db.models.signals import post_save
@@ -59,16 +60,16 @@ class Part(models.Model):
         Shelf, 
         on_delete=models.CASCADE
     )
-    dateReceived = models.DateTimeField(auto_now_add=True)
+    dateReceived = models.DateTimeField(default=timezone.now)
     quantity = models.IntegerField(default=0)
-    description = models.CharField(max_length=255, blank=True)
-    brand = models.CharField(max_length=255, blank=True)
+    description = models.CharField(max_length=255, blank=True, default="--")
+    brand = models.CharField(max_length=255, blank=True, default="--")
 
 class Case_no (models.Model):
-    caseNo = models.IntegerField(primary_key=True, unique=True)
+    caseNo = models.CharField(max_length=150, primary_key=True, unique=True)
     partNo = models.ForeignKey(
         Part,
         on_delete=models.CASCADE,
     )
-    dateSupplied = models.DateTimeField(auto_now_add=True)
+    dateSupplied = models.DateTimeField(default=timezone.now)
     quantity = models.IntegerField(default=0)

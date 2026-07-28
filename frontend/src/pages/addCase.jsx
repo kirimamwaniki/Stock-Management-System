@@ -8,6 +8,8 @@ function AddCase() {
     const [quantity, setQuantity] = useState("");
     const [caseNo, setCaseNo] = useState("");
     const [partNo, setPartNo] = useState("");
+    const [dateSupplied, setDate] = useState ("");
+    const [Cases, setCases] = useState([]);
     //sets the values requested from the db to the state
     useEffect( () => {
 
@@ -16,6 +18,16 @@ function AddCase() {
         ) .then(response => {
             setProducts(response.data)
         }) .catch(error => {
+            console.log(error);
+        })
+    }, []);
+
+    useEffect( () => {
+        api.get(
+            'case/'
+        ).then(response => {
+            setCases(response.data);
+        }).catch(error =>{
             console.log(error);
         })
     }, []);
@@ -40,17 +52,18 @@ function AddCase() {
 
         if (quantityConfirm.quantity >= Number(quantity)){
             try{
-                const response1 = await axios.post(
-                    "http://127.0.0.1:8000/api/add_case/",
+                const response1 = await api.post(
+                    "add_case/",
                     {
                         partNo,
                         quantity,
-                        caseNo
+                        caseNo,
+                        dateSupplied
                     }
                 )
 
-                const response2 = await axios.patch(
-                    `http://127.0.0.1:8000/api/products/${partNo}/`,
+                const response2 = await api.patch(
+                    `patch_part/${partNo}/`,
                     {
                         quantity : updatedQuantity
                     }
@@ -60,56 +73,69 @@ function AddCase() {
                 console.log(response1.data);
                 console.log(response2.data);
 
-            } catch(error) {
+            }catch(error) {
                 
                 alert("cannot add record 😥")
                 console.log(error);
 
             }
 
-        } else alert("not enough parts");
+        } else{ 
+            alert("not enough parts");
+            return;
+        }
 
     };
+
 
     
     return <div className="form-page">
         <div className="shape shape1"></div>
         <div className="shape shape2"></div>
         <div className="shape shape3"></div>
-            <form onSubmit={handleSubmit} 
-            className="official-form">
+        <form onSubmit={handleSubmit} 
+        className="official-form">
 
-                <h4>ADD CASE NO</h4>
-                <select 
-                value={partNo}
-                onChange={(e) => setPartNo(e.target.value)}>
+            <h4>ADD CASE NO</h4>
 
-                    <option value="select">select a part no</option>
+            <input list="part" 
+            value={partNo}
+            onChange={(e) => setPartNo(e.target.value)}
+            placeholder="select part number .. "/>
+            <datalist 
+            id="part"
+            >
 
-                        {products.map((product) =>(
-                            <option
-                            key = {product.partNo}
-                            value={product.partNo}>
-                                {product.partNo}    
-                            </option>
-                        ))}
-                </select> 
+                {products.map((product) =>(
+                    <option
+                    key = {product.partNo}
+                    value={product.partNo}>
+                        {product.partNo}    
+                    </option>
+                ))}
+            </datalist> 
 
-                <input type="number"  
-                placeholder="how much quantity" 
-                required
-                value={quantity}
-                onChange={(e) => setQuantity(e.target.value)}/> <br />
+            <input type="number"  
+            placeholder="how much quantity" 
+            required
+            value={quantity}
+            onChange={(e) => setQuantity(e.target.value)}/> <br />
 
-                <input type="number" 
-                placeholder="Case number"
-                value={caseNo}
-                onChange={(e) => setCaseNo(e.target.value)}/><br />
-                
-                <button>Add Case</button>
+            <input type="date" 
+            value={dateSupplied}
+            onChange={(e) => 
+                setDate(e.target.value)
+            }/>
+
+            <input type="text" 
+            placeholder="Case number"
+            value={caseNo}
+            onChange={(e) => setCaseNo(e.target.value)}/><br />
+            
+            <button>Add Case</button>
 
 
-            </form>
+        </form>
     </div>
 
 }

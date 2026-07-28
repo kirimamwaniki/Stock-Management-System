@@ -1,35 +1,36 @@
 import { useState, useEffect } from "react";
 import api from "../api/axiosInstances";
 
-function Shelfdropdown () {
+function Shelfdropdown({ floorNo }) {
 
-    const [shelves, setShelf] = useState([]);
+    const [shelves, setShelves] = useState([]);
 
     useEffect(() => {
-
-        api.get(
-            "/shelf/"
-        )
-        .then(response => {
-            setShelf(response.data);
-        })
-        .catch(error => { 
-            console.log(error);
-        });
-
+        api.get("shelf/")
+            .then(response => {
+                setShelves(response.data);
+            })
+            .catch(error => {
+                console.log(error);
+            });
     }, []);
 
-    return <>
+    const filteredShelves = floorNo
+        ? shelves.filter(shelf => String(shelf.floor_no) === String(floorNo))
+        : [];
 
-        {shelves.map((shelf) => (
-            <option
-                key={shelf.shelfNo}
-                value={shelf.shelfNo}
-            >
-                {shelf.shelfNo}
-            </option>
-        ))}
-    </>
+    return (
+        <>
+            {filteredShelves.map((shelf) => (
+                <option
+                    key={shelf.shelfNo}
+                    value={shelf.shelfNo}
+                >
+                    {shelf.shelf_ID}
+                </option>
+            ))}
+        </>
+    );
 }
 
-export default Shelfdropdown
+export default Shelfdropdown;

@@ -5,11 +5,13 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import api from "../api/axiosInstances";
 import { Link } from "react-router-dom";
+import AddFloor from "./addFloor";
 
 function Compartments(){
     const [Floors, setFloors] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [showModal, setShowModal] = useState(false);
 
     const role = localStorage.getItem("role");
     const recordsPerPage = 5;
@@ -70,12 +72,18 @@ function Compartments(){
 
                     <div className="buttons">
                         {role === "admin" && (
-                            <Link>
                             <button 
-                            className="primary-btn">
+                            className="primary-btn"
+                            onClick={() =>
+                                setShowModal(true)
+                            }>
                                 + Add Floor
                             </button>
-                            </Link>
+                        )}
+
+                        {showModal &&(
+                            <AddFloor 
+                            onClose={() => setShowModal(false)} />
                         )}
                     </div>
                 </div>

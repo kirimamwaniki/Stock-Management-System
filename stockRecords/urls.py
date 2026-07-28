@@ -44,6 +44,10 @@ urlpatterns = [
         delete_part
     ),
 
+    path("patch_part/<str:pk>/",
+        patch_part
+    ),
+
 
 
 #floor
@@ -76,8 +80,11 @@ urlpatterns = [
 
     path(
         "add_case/",
-        update_caseNo
+        post_caseNo
     ),
         
-    path("Delete/<int:pk>", delete_case),
+    path("Delete/<str:pk>/", 
+         delete_case),
+
+    
 ]

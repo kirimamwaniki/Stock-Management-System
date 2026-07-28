@@ -8,7 +8,7 @@ import "../css/head.css";
 import "../css/addInventory.css"
 
 
-function AddInventory (){
+function AddInventory ({onClose}){
 
     const [products, setProducts] = useState([]);
     const [partNo, setPartNo] = useState("");
@@ -16,6 +16,22 @@ function AddInventory (){
     const [quantity, setQuantity] = useState("");
     const [description, setDesc] = useState("");
     const [brand, setBrand] = useState("");
+    const [Floors, setFloors] = useState([]);
+    const [floor_no, setFloorNo] = useState("");
+    const [dateReceived, setDateReceived] = useState("");
+
+
+    useEffect(() => {
+        
+        api.get(
+            "floor/"
+        ).then(response => {
+            setFloors(response.data)
+        }).catch(error => {
+            console.log(error);
+        });
+    }, []);
+
 
     useEffect(() => {
 
@@ -31,6 +47,7 @@ function AddInventory (){
 
     }, []);
 
+    
 
     const handleSubmit = async (e) => {
  
@@ -54,12 +71,15 @@ function AddInventory (){
                     quantity,
                     brand,
                     description,
-                    shelfNo
+                    shelfNo,
+                    dateReceived
                 }
             );
-
             alert("added record successfuly")
             console.log(response.data);
+            const updated = await api.get("products/");
+            setProducts(updated.data);
+            onClose(); 
 
         } catch(error) {
             
@@ -81,15 +101,42 @@ function AddInventory (){
             type="text" 
             placeholder="part Number"
             value={partNo}
-            onChange={(e) => setPartNo(e.target.value)}/>
+            onChange={(e) => setPartNo(e.target.value)}
+            />
+
+            <select name="" id=""
+            value={floor_no}
+            onChange={(e) =>
+                setFloorNo(e.target.value)
+            }>
+                <option value="Floor no">Select Floor</option>
+                {Floors.map((floor) => (
+                    <option
+                    key={floor.floor_no}
+                    value={floor.floor_no}>
+                        Floor {floor.floor_no}
+                    </option>
+                ))}
+            </select>
+
 
             <select 
             name="" id="shelf-no"
             value={shelfNo}
-            onChange={(e) => setShelfNo(e.target.value)}>
+            onChange={(e) => setShelfNo(e.target.value)}
+            >
                 <option value="shelf No">Select shelf no</option>
-                <Shelfdropdown />
+                <Shelfdropdown 
+                floorNo = {floor_no}
+                />
             </select>
+
+            <input type="date" 
+            value={dateReceived}
+            onChange={(e) =>
+                setDateReceived(e.target.value)
+            }/>
+
 
             <input 
             placeholder="quantity"
@@ -113,7 +160,17 @@ function AddInventory (){
             /><br />
 
             <button type="submit"
-            style={{marginBottom: "10px"}}>Add record</button>
+            style={{marginBottom: "10px"}}>
+                Add record
+            </button>
+
+            <button
+                type="button"
+                onClick={onClose}
+            >
+                Cancel
+            </button>
+
         </form>
 
     </div>

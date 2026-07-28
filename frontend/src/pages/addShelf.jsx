@@ -4,25 +4,15 @@ import api from "../api/axiosInstances";
 import { useParams } from "react-router-dom";
 
 
-function AddShelf () {
-    const [Shelves, setShelves] = useState([]);
+function AddShelf ({onClose, shelfUpdates, shelves}) {
     const [shelf_ID, addShelfNo] = useState("")
 
     const { floor_no } = useParams();
 
-    useEffect(() => {
-        api.get
-        (`floor/${floor_no}`)
-        .then((response) => {
-                setShelves(response.data.shelves);
-            })
-            .catch((error) => console.log(error));
-    }, []);
-
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const shelfConfirm = Shelves.find(
+        const shelfConfirm = shelves.find(
             shelf => shelf.shelf_ID === shelf_ID
         )
 
@@ -43,8 +33,9 @@ function AddShelf () {
 
             alert("added shelf")
             console.log(response.data);
-
-            window.location.href = `/floor/${floor_no}`;
+            const updated = await api.get(`floor/${floor_no}`);
+            shelfUpdates(updated.data.shelves)
+            onClose();
 
         } catch(error) {
 
@@ -71,6 +62,11 @@ function AddShelf () {
                 <button type="submit"
                 className="submit-btn"
                 style={{marginBottom: "15px"}}>Add Shelf</button>
+
+                <button
+                onClick={onClose}>
+                    Cancel
+                </button>
             </form>
         
     </div>

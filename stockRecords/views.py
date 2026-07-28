@@ -71,7 +71,7 @@ def post_part(request):
             status=400
         )
     
-@api_view(['PUT', 'PATCH'])
+@api_view(['PUT'])
 @permission_classes([IsAuthenticated])
 def update_part(request, pk):
 
@@ -90,7 +90,7 @@ def update_part(request, pk):
     serializer = partSerializer(
         part_obj,
         data = request.data,
-        partial = (request.method == 'PATCH')
+        partial = True
     )
 
     if serializer.is_valid():
@@ -102,6 +102,38 @@ def update_part(request, pk):
         status=400
     )
 
+@api_view(['PATCH'])
+@permission_classes([IsAuthenticated])
+def patch_part(request, pk):
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
+
+    try:
+        part_obj = Part.objects.get(partNo = pk)
+
+    except Part.DoesNotExist:
+        return Response (status=404)
+
+    serializer = partSerializer(
+        part_obj,
+        data = request.data,
+        partial = True
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+
+    return Response(
+        serializer.errors,
+        status=400
+    )
+    
+
+    
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def delete_part(request, pk):
@@ -145,9 +177,9 @@ def get_caseNo(request):
 
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
-def update_caseNo(request):
+def post_caseNo(request):
 
-    if request.user.Profile.role != "admin":
+    if request.user.profile.role != "admin":
         return Response(
             {"error": "Not authorised"},
             status=403
@@ -185,7 +217,7 @@ def delete_case (request, pk):
     try:
         case_obj = Case_no.objects.get(caseNo = pk)
 
-    except Part.DoesNotExist:
+    except Case_no.DoesNotExist:
         return Response(
             "Part not found",
             status=404

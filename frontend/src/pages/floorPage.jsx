@@ -12,6 +12,7 @@ function FloorPage(){
     const[shelves, setShelves] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [showModal, setShowModal] = useState(false);
 
     const { floor_no } = useParams();
     const role = localStorage.getItem("role");
@@ -26,7 +27,7 @@ function FloorPage(){
             .catch((error) => console.log(error));
     }, []);
 
-    const filteredFloors = shelves.filter(shelf =>
+    const filteredShelves = shelves.filter(shelf =>
         String(shelf.shelfNo)
             .toLowerCase()
             .includes(searchTerm.toLowerCase())
@@ -35,10 +36,10 @@ function FloorPage(){
     const lastIndex = currentPage * recordsPerPage;
     const firstIndex = lastIndex - recordsPerPage;
 
-    const currentRecords = filteredFloors.slice(firstIndex, lastIndex);
+    const currentRecords = filteredShelves.slice(firstIndex, lastIndex);
 
     const totalPages = Math.ceil(
-        filteredFloors.length / recordsPerPage
+        filteredShelves.length / recordsPerPage
     );
 
     const pageNumbers = [];
@@ -102,14 +103,21 @@ function FloorPage(){
 
                     <div className="buttons">
                         {role === "admin" && (
-                            <Link 
-                            to={`/addShelf/${floor_no}`}>
                             <button 
                             className="primary-btn"
+                            onClick={() => 
+                                setShowModal(true)
+                            }
                             >
                                 + Add Shelf
                             </button>
-                            </Link>
+                        )}
+
+                        {showModal && (
+                            <AddShelf
+                            onClose={() => setShowModal(false)}
+                            shelfUpdates={setShelves}
+                            shelves={shelves} />
                         )}
 
                     </div>
@@ -121,7 +129,9 @@ function FloorPage(){
                         <tr>
                             <th>Shelf No</th>
                             <th>available parts</th>
+                            {role === 'admin' &&(
                             <th>Actions</th>
+                            )}
                         </tr>
                     </thead>
 
@@ -131,6 +141,7 @@ function FloorPage(){
                                 <td>{item.shelf_ID}</td>
                                 <td>{item.parts_count}</td>
 
+                                {role === 'admin' && (
                                 <td>
                                     <button
                                     className="action-btn"
@@ -141,10 +152,41 @@ function FloorPage(){
                                     <span className="tooltip-text">Delete</span>
                                 </td>
 
+                                )}
+
                             </tr>
                         ))}
                     </tbody>
                 </table>
+
+                <div className="pagination">
+                    <button
+                        disabled={currentPage === 1}
+                        onClick={() => setCurrentPage(currentPage - 1)}
+                        className="previous"
+                    >
+                        Previous
+                    </button>
+
+                    {pageNumbers.map((page) => (
+                        <button
+                            key={page}
+                            className={currentPage === page ? "active" : ""}
+                            onClick={() => setCurrentPage(page)}
+                        >
+                            {page}
+                        </button>
+                    ))}
+
+                    <button
+                    className="next"
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                    >
+                        Next
+                    </button>
+                </div>
+
             </div>
         </div>
         </>

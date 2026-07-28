@@ -12,12 +12,13 @@ class partSerializer(serializers.ModelSerializer):
         read_only = True
     )
 
-    dateReceived = serializers.DateTimeField(format="%Y-%m-%d", read_only=True)
+    dateReceived = serializers.DateTimeField(format="%Y-%m-%d")
     class Meta:
         model = Part
         fields = [
             'partNo',
             'shelf_ID',
+            'shelfNo',
             'floor',
             'dateReceived',
             'quantity',
@@ -67,7 +68,7 @@ class caseSerializer(serializers.ModelSerializer):
         read_only = True
     )
 
-    dateSupplied = serializers.DateTimeField(format="%Y-%m-%d", read_only=True)
+    dateSupplied = serializers.DateTimeField(format="%Y-%m-%d")
 
     class Meta:
         model = Case_no
