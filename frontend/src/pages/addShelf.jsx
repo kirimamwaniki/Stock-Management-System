@@ -64,7 +64,8 @@ function AddShelf ({onClose, shelfUpdates, shelves}) {
                 style={{marginBottom: "15px"}}>Add Shelf</button>
 
                 <button
-                onClick={onClose}>
+                onClick={onClose}
+                className="submit-btn">
                     Cancel
                 </button>
             </form>

@@ -68,7 +68,7 @@ option{
 }
 
 .action-btn{
-    width:40px;
+    padding: 10px;
     height:40px;
     border:none;
     border-radius:10px;

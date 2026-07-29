@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import api from "../api/axiosInstances";
 
-function AddCase() {
+function AddCase({onClose, Cases, setCases}) {
 
     //state to store records to be received/pushed from django server
     const [products, setProducts] = useState([]);
@@ -9,7 +9,6 @@ function AddCase() {
     const [caseNo, setCaseNo] = useState("");
     const [partNo, setPartNo] = useState("");
     const [dateSupplied, setDate] = useState ("");
-    const [Cases, setCases] = useState([]);
     //sets the values requested from the db to the state
     useEffect( () => {
 
@@ -21,17 +20,6 @@ function AddCase() {
             console.log(error);
         })
     }, []);
-
-    useEffect( () => {
-        api.get(
-            'case/'
-        ).then(response => {
-            setCases(response.data);
-        }).catch(error =>{
-            console.log(error);
-        })
-    }, []);
-
 
     //handles values to be submited and submits them to db
     const handleSubmit = async (e) => {
@@ -72,7 +60,9 @@ function AddCase() {
                 alert("case record successfuly")
                 console.log(response1.data);
                 console.log(response2.data);
-
+                const updated = await api.get("case/");
+                setCases(updated.data)
+                onClose();
             }catch(error) {
                 
                 alert("cannot add record 😥")
@@ -132,7 +122,14 @@ function AddCase() {
             value={caseNo}
             onChange={(e) => setCaseNo(e.target.value)}/><br />
             
-            <button>Add Case</button>
+            <button
+            className="submit-btn">Add Case</button>
+
+            <button
+            onClick={onClose}
+            className="submit-btn">
+                Cancel
+            </button>
 
 
         </form>

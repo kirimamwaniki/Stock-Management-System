@@ -16,6 +16,7 @@ def test_api(response):
         }
     )
 
+#user
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def get_user(request):
@@ -24,8 +25,138 @@ def get_user(request):
     
     return Response({
         "username": request.user.username,
-        "role": request.user.profile.role
+        "role": request.user.profile.role,
+        "Superuser": request.user.is_superuser
     })
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def create_user(request):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorized"},
+            status=403
+        )
+
+    username = request.data.get("username")
+    password = request.data.get("password")
+    role = request.data.get("role")
+
+    if User.objects.filter(username=username).exists():
+        return Response(
+            {"error": "Username already exists"},
+            status=400
+        )
+
+    user = User.objects.create_user(
+        username=username,
+        password=password
+    )
+
+    user.profile.role = role
+    user.profile.save()
+
+    return Response(
+        {"message": "User created successfully"},
+        status=201
+    )
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def get_users(request):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorized"},
+            status=403
+        )
+
+    users = User.objects.filter(is_superuser=False)
+
+    data = []
+
+    for user in users:
+        data.append({
+            "id": user.id,
+            "username": user.username,
+            "role": user.profile.role,
+            "is_staff": user.is_staff,
+            "is_superuser": user.is_superuser,
+        })
+
+    return Response(data)
+
+@api_view(["PUT"])
+@permission_classes([IsAuthenticated])
+def update_user(request, id):
+
+    # Only admins can edit users
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorized"},
+            status=403
+        )
+
+    # Find the user
+    try:
+        user = User.objects.get(id=id)
+
+    except User.DoesNotExist:
+        return Response(
+            {"error": "User not found"},
+            status=404
+        )
+
+    # Prevent an admin from removing their own admin role
+    if (
+        user == request.user and
+        request.data.get("role") == "staff"
+    ):
+        return Response(
+            {
+                "error": "You cannot remove your own admin role."
+            },
+            status=400
+        )
+
+    # Update username
+    user.username = request.data.get(
+        "username",
+        user.username
+    )
+
+    # Get the new role
+    new_role = request.data.get(
+        "role",
+        user.profile.role
+    )
+
+    # Update Profile role
+    user.profile.role = new_role
+
+    # Keep Django permissions synchronized
+    if new_role == "admin":
+        user.is_staff = True
+    else:
+        user.is_staff = False
+
+    # Save changes
+    user.save()
+    user.profile.save()
+
+    return Response(
+        {
+            "message": "User updated successfully",
+            "user": {
+                "id": user.id,
+                "username": user.username,
+                "role": user.profile.role,
+                "is_staff": user.is_staff,
+                "is_superuser": user.is_superuser,
+            }
+        }
+    )
 
 #parts
 @api_view(['GET'])
@@ -328,3 +459,31 @@ def get_floorShelves(request, floor_no):
     floor = get_object_or_404(Floor, floor_no=floor_no)
     serializer = floorSerializer(floor)
     return Response(serializer.data)
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def post_floor(request):
+
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
+
+    serializer = floorSerializer(
+        data = request.data
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+
+        return Response(
+            serializer.data,
+            status=201
+        )
+
+    print(serializer.errors)
+    return Response(
+        serializer.errors,
+        status=400
+    )

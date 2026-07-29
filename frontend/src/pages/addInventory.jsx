@@ -160,13 +160,15 @@ function AddInventory ({onClose}){
             /><br />
 
             <button type="submit"
-            style={{marginBottom: "10px"}}>
+            style={{marginBottom: "10px"}}
+            className="submit-btn">
                 Add record
             </button>
 
             <button
                 type="button"
                 onClick={onClose}
+                className="submit-btn"
             >
                 Cancel
             </button>

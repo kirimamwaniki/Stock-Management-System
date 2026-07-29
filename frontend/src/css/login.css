@@ -88,6 +88,36 @@
     color:#d9d9d9;
 }
 
+.password-container{
+    position: relative;
+    width:260px;
+    overflow: hidden;
+    border: none;
+
+}
+
+.password-container input{
+    width: 100%;
+    margin: 0;
+}
+
+.password-container input:focus{
+    border: none;
+}
+
+.password-icon{
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: gray;
+}
+
+.password-icon:hover{
+    color: #3454d1;
+}
+
 .login-card button{
     width:260px;
 
@@ -113,4 +143,8 @@
 .login-card button:active{
     background-color: #294bcf;
     color: white;
+}
+
+.login-card button:hover{
+    transform:translateY(-2px);
 }

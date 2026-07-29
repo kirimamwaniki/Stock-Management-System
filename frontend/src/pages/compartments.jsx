@@ -53,7 +53,35 @@ function Compartments(){
         <>
         <Navbar />
 
-        <div className="comp-page">          
+        <div className="comp-page"> 
+            <div className="page-header">
+
+                <div>
+                    <h1>Floors</h1>
+                    <p>Manage Floors and their shelves</p>
+                </div>
+
+                <div className="buttons">
+                    {role === "admin" && (
+                        <button 
+                        className="primary-btn"
+                        onClick={() =>
+                            setShowModal(true)
+                        }>
+                            + Add Floor
+                        </button>
+                    )}
+
+                    {showModal &&(
+                        <AddFloor 
+                        onClose={() => setShowModal(false)}
+                        Floors={Floors}
+                        setFloors={setFloors} />
+                    )}
+                </div>
+
+            </div>
+         
             <div className="comp-card">
                 <div className="comp-top">
                     <div className="search-box">
@@ -70,22 +98,6 @@ function Compartments(){
                         />
                     </div>
 
-                    <div className="buttons">
-                        {role === "admin" && (
-                            <button 
-                            className="primary-btn"
-                            onClick={() =>
-                                setShowModal(true)
-                            }>
-                                + Add Floor
-                            </button>
-                        )}
-
-                        {showModal &&(
-                            <AddFloor 
-                            onClose={() => setShowModal(false)} />
-                        )}
-                    </div>
                 </div>
                 <hr /><br />
 
@@ -104,7 +116,7 @@ function Compartments(){
                             <tr key={item.floor_no}>
                                 <td>{item.location_ID}</td>
                                 <td>Floor {item.floor_no}</td>
-                                <td></td>
+                                <td>{item.shelfs_count}</td>
                                 <td>
                                     <Link
                                     to={`/floor/${item.floor_no}`}>

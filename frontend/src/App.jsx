@@ -10,6 +10,8 @@ import Login from './pages/login';
 import ProtectedRoutes from './components/ProtectedRoute';
 import Compartments from './pages/compartments';
 import FloorPage from './pages/floorPage';
+import CreateUser from './pages/createUser';
+import UserPage from './pages/userPage';
 
 function App() {
   return (
@@ -17,6 +19,10 @@ function App() {
       <main className='main-content'>
         <Routes>
           <Route path='/Login' element={<Login />} 
+          />
+
+          <Route path='/UserCreation' 
+          element={<UserPage />}
           />
 
           <Route 

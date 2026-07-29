@@ -1,11 +1,14 @@
 import "../css/caseNumbers.css";
+
 import { useEffect, useState } from "react";
-import api from "../api/axiosInstances";
 import { Link } from "react-router-dom";
-import Navbar from '../components/Navbar';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import { faL, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import * as XLSX from "xlsx";
+
+import Navbar from '../components/Navbar';
+import api from "../api/axiosInstances";
+import AddCase from "./addCase";
 
 
 function CaseNo (){
@@ -13,6 +16,7 @@ function CaseNo (){
     const [Case, setCases] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [showModal, setShowModal] = useState(false);
 
     const role = localStorage.getItem("role");
 
@@ -125,14 +129,22 @@ function CaseNo (){
                 </button> 
 
                 {role === "admin" && (
-                <Link to="/AddCase"
-                className="btn-link">
                 <button 
                 className="primary-btn"
-                style={{marginRight: "10px"}}> 
-                        Add Case
-                    
-                </button> </Link>
+                style={{marginRight: "10px"}}
+                onClick={ () => 
+                    setShowModal(true)
+                }> 
+                        + Add Case
+                </button>
+                )}
+
+                {showModal && (
+                    <AddCase 
+                    onClose={() => setShowModal(false)}
+                    Cases={Case}
+                    setCases={setCases}
+                    />
                 )}
             </div>
         </div>
@@ -212,7 +224,7 @@ function CaseNo (){
                     onClick={() => setCurrentPage(currentPage - 1)}
                     className="previous"
                 >
-                    Previous
+                    &lt;
                 </button>
 
                 {pageNumbers.map((page) => (
@@ -230,7 +242,7 @@ function CaseNo (){
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage(currentPage + 1)}
                 >
-                    Next
+                    &gt;
                 </button>
             </div>
 

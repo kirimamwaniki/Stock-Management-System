@@ -47,14 +47,20 @@ class floorSerializer(serializers.ModelSerializer):
         many=True,
         read_only=True
     )
+
+    shelfs_count = serializers.SerializerMethodField()
     
     class Meta:
         model = Floor
         fields = [
             'floor_no',
             'location_ID',
-            'shelves'
+            'shelves',
+            'shelfs_count'
         ]
+
+    def get_shelfs_count(self, obj):
+        return obj.shelf_set.count()
 
 class caseSerializer(serializers.ModelSerializer):
 

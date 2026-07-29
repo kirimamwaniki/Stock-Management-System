@@ -23,6 +23,21 @@ urlpatterns = [
         get_user
     ),
 
+    path(
+        "users/create/",
+        create_user
+    ),
+
+    path(
+        "users/",
+        get_users
+    ),
+
+    path(
+        "users/<int:id>/",
+        update_user
+    ),
+
 
 #part
     path(
@@ -57,7 +72,11 @@ urlpatterns = [
 
     path("floor/<int:floor_no>",
             get_floorShelves
-        ),
+    ),
+
+    path("postFloor/",
+        post_floor
+    ),
 
 
 #shelves

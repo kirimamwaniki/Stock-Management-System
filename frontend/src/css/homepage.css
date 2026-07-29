@@ -76,25 +76,6 @@
 
 }
 
-.export{
-    background-color: blue;
-    padding: 10px;
-    border-radius: 5px;
-    box-shadow: 0px 1px 5px blue;
-    color: white;
-    transition: padding 0.1s ease;
-}
-
-.export:hover{
-    background-color: rgb(32, 40, 63);
-    color: white;
-    box-shadow: 0px 1px 5px rgb(32, 40, 63);
-}
-
-.export:active{
-    padding: 5px;
-}
-
 .inventory{
     background-color: blue  ;
     color: white;

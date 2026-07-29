@@ -12,6 +12,8 @@ function Navbar() {
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(null);
 
+  const role = localStorage.getItem('role');
+
   useEffect(() => {
 
     api.get("user/")
@@ -64,6 +66,13 @@ function Navbar() {
             }>
               Compartments
             </NavLink>
+
+            {role === 'admin' && (
+              <NavLink to='/UserCreation' className={({ isActive }) =>
+              isActive ? "links active" : "links"}>
+                Users
+              </NavLink>
+            )}
         </div>
 
         <div className="right-corner">
