@@ -83,6 +83,10 @@ option{
     transform:translateY(-2px);
 }
 
+.action-btn:active{
+    transform:translateY(+2px);
+}
+
 .tooltip-container {
   position: relative;
   display: inline-block;

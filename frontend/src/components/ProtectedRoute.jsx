@@ -2,7 +2,7 @@ import { Navigate } from "react-router-dom";
 
 function ProtectedRoutes ({children}) {
 
-    const token = localStorage.getItem("access");
+    const token = sessionStorage.getItem("access");
 
     if(!token){
         return <Navigate to="/Login" replace/>;

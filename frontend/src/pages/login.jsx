@@ -1,5 +1,4 @@
 import "../css/login.css"
-import "../css/container.css";
 
 import { useState } from "react";
 import api from "../api/axiosInstances";
@@ -29,8 +28,8 @@ function Login (){
 
         console.log("Login response:", response.data);
 
-        localStorage.setItem("access", response.data.access);
-        localStorage.setItem("refresh", response.data.refresh);
+        sessionStorage.setItem("access", response.data.access);
+        sessionStorage.setItem("refresh", response.data.refresh);
 
         console.log("Fetching user...");
 
@@ -38,17 +37,15 @@ function Login (){
 
         console.log("User response:", userResponse.data);
 
-        localStorage.setItem("role", userResponse.data.role);
+        sessionStorage.setItem("role", userResponse.data.role);
 
-        localStorage.setItem("superuser", userResponse.data.Superuser);
+        sessionStorage.setItem("superuser", userResponse.data.Superuser);
 
         alert("Login successful");
 
         window.location.href = "/Home";
 
     } catch (error) {
-
-        e.preventDefault();
         alert("wrong password or credentials");
         console.log("ERROR:");
         console.log(error.response);
@@ -89,7 +86,10 @@ function Login (){
                         />  
                     </div>
 
-                    <button type="submit">
+                    <button
+                        type="submit"
+                        onClick={() => console.log("Button clicked")}
+                    >
                         LOGIN
                     </button>
                 </form>

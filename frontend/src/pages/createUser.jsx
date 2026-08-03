@@ -7,7 +7,7 @@ function CreateUser({onClose, users, setUsers}){
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-    const [role, setRole] = useState("staff");
+    const [role, setRole] = useState("");
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -58,11 +58,16 @@ function CreateUser({onClose, users, setUsers}){
                 }
                 placeholder="enter Password" />
 
-                <input type="text" 
+                <select
                 value={role}
                 onChange={(e) =>
                     setRole(e.target.value)
-                } />
+                } >
+                    <option value="">Select Role</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Admin"
+                    >Admin</option>
+                </select>
 
                 <button
                 type="submit"

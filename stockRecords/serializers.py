@@ -3,64 +3,93 @@ from .models import *
 
 class partSerializer(serializers.ModelSerializer):
     floor = serializers.IntegerField(
-        source='shelfNo.floor_no.floor_no',
+        source='box.floor.floor_no',
         read_only=True
     )
 
-    shelf_ID = serializers.CharField(
-        source = 'shelfNo.shelf_ID',
+    box_ID = serializers.CharField(
+        source = 'box.box_ID',
         read_only = True
     )
+
+    box = serializers.PrimaryKeyRelatedField(
+        queryset=Box.objects.all()
+    )
+
+    company = serializers.PrimaryKeyRelatedField(
+        queryset=Company.objects.all()
+    )
+
+    boxNo = serializers.CharField(
+        source="box.boxNo",
+        read_only=True
+    )
+
 
     dateReceived = serializers.DateTimeField(format="%Y-%m-%d")
     class Meta:
         model = Part
         fields = [
             'partNo',
-            'shelf_ID',
-            'shelfNo',
+            'box_ID',
+            'box',
+            'boxNo',
             'floor',
             'dateReceived',
             'quantity',
             'description',
-            'brand'
+            'brand',
+            'company',
         ]
 
-class shelfSerializer(serializers.ModelSerializer):
-    parts_count = serializers.SerializerMethodField()
-
+class companySerializer(serializers.ModelSerializer):
+    parts = partSerializer(
+        many = True
+    )
     class Meta:
-        model = Shelf
+        model = Company
         fields = [
-            'shelfNo',
-            'shelf_ID',
+            "companyName",
+            "parts",
+        ]
+
+class boxSerializer(serializers.ModelSerializer):
+    parts_count = serializers.SerializerMethodField()
+    floor = serializers.PrimaryKeyRelatedField(
+            queryset=Floor.objects.all()
+        )
+    class Meta:
+        model = Box
+        fields = [
+            'boxNo',
+            'box_ID',
             'parts_count',
-            'floor_no'
+            'floor'
         ] 
 
     def get_parts_count(self, obj):
         return obj.part_set.count()
 
 class floorSerializer(serializers.ModelSerializer):
-    shelves = shelfSerializer(
-        source="shelf_set",
+    boxes = boxSerializer(
+        source="box_set",
         many=True,
         read_only=True
     )
 
-    shelfs_count = serializers.SerializerMethodField()
+    boxes_count = serializers.SerializerMethodField()
     
     class Meta:
         model = Floor
         fields = [
             'floor_no',
             'location_ID',
-            'shelves',
-            'shelfs_count'
+            'boxes',
+            'boxes_count'
         ]
 
-    def get_shelfs_count(self, obj):
-        return obj.shelf_set.count()
+    def get_boxes_count(self, obj):
+        return obj.box_set.count()
 
 class caseSerializer(serializers.ModelSerializer):
 
@@ -84,5 +113,6 @@ class caseSerializer(serializers.ModelSerializer):
             'quantity',
             'dateSupplied',
             'description',
-            'brand'
+            'brand',
+            'Delivered_to'
         ] 

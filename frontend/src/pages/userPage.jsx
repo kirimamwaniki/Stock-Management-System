@@ -1,11 +1,12 @@
 import Navbar from "../components/Navbar";
 import CreateUser from "./createUser";
 import api from "../api/axiosInstances";
+import EditUser from "./editUser";
 
 import { useState, useEffect, use } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
-import EditUser from "./editUser";
+import PasswordChange from "./passwordChange";
 
 
 function UserPage({onClose}){
@@ -16,10 +17,12 @@ function UserPage({onClose}){
     const [showModalAdd, setShowModalAdd] = useState(false);
     const [showModal, setShowModal] = useState(false);
     const [selectedUser, setSelectedUser] = useState(null);
+    const [modal, setModal] = useState(false);
+
 
     const recordsPerPage = 5;
-    const role = localStorage.getItem("role");
-    const Superuser = localStorage.getItem("superuser");
+    const role = sessionStorage.getItem("role");
+    const Superuser = sessionStorage.getItem("superuser");
 
     useEffect(() => {
 
@@ -54,24 +57,34 @@ function UserPage({onClose}){
         pageNumbers.push(i);
     }
 
+    const deleteUser = async (username) => {
 
-    const exportToExcel = () => {
+        const confirmed = window.confirm(
+            `Delete ${username}?`
+        );
 
-        const worksheet = XLSX.utils.json_to_sheet(users);
+        if (!confirmed) return;
 
-        const workbook = XLSX.utils.book_new();
+        try {
 
-        XLSX.utils.book_append_sheet(
-            workbook,
-            worksheet,
-            "inventory"
-        )
+            await api.delete(
+                `deleteUser/${username}/`
+            );
 
-        XLSX.writeFile(
-            workbook,
-            "inventory.xlsx"
-        )
-    }
+            const updatedUsers = users.filter(
+                user => user.username !== username
+            );
+
+            setUsers(updatedUsers);
+            alert("Deleted successfully");
+
+        } catch (error) {
+
+            console.log(error.response?.data);
+
+        }
+    };
+
 
     return(
         <>
@@ -85,12 +98,6 @@ function UserPage({onClose}){
                 </div>
                 
                 <div className="header-buttons">
-                    <button 
-                    className="secondary-btn"
-                    style={{marginRight: "10px"}}
-                    onClick={exportToExcel}>
-                        Export
-                    </button>
 
                     {role === "admin" && (
                         <button className="primary-btn"
@@ -164,14 +171,21 @@ function UserPage({onClose}){
 
                                     {Superuser === 'true' &&(
                                         <button
-                                        className="action-btn">
+                                        className="action-btn"
+                                        onClick={() => 
+                                            deleteUser(user.username)
+                                        }>
                                             Delete
                                         </button>
                                     )}
 
                                     {Superuser === 'true' &&(
                                         <button
-                                        className="action-btn">
+                                        className="action-btn"
+                                        onClick={() => {
+                                            setSelectedUser(user)
+                                            setModal(true)
+                                        }}>
                                             Edit password
                                         </button>
                                     )}
@@ -182,7 +196,12 @@ function UserPage({onClose}){
 
                     </tbody>
                 </table>
-
+                
+                {modal && selectedUser &&(
+                    <PasswordChange
+                    onClose={() => setModal(false)}
+                    user={selectedUser} />
+                )}
                 {showModal && selectedUser && (
                 <EditUser
                     user={selectedUser}

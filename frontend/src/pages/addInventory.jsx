@@ -3,23 +3,33 @@ import { useState, useEffect } from "react"
 import api from "../api/axiosInstances";
 import { useLocation } from "react-router-dom";
 import Modification from "./modifyPart";
-import Shelfdropdown from "../components/shelfDropdown";
+import Boxdropdown from "../components/boxDropdown";
 import "../css/head.css";
 import "../css/addInventory.css"
 
 
-function AddInventory ({onClose}){
+function AddInventory ({onClose, setProducts, products}){
 
-    const [products, setProducts] = useState([]);
     const [partNo, setPartNo] = useState("");
-    const [shelfNo, setShelfNo] = useState("");
+    const [boxNo, setBoxNo] = useState("");
     const [quantity, setQuantity] = useState("");
-    const [description, setDesc] = useState("");
-    const [brand, setBrand] = useState("");
+    const [description, setDesc] = useState("--");
+    const [brand, setBrand] = useState("--");
     const [Floors, setFloors] = useState([]);
     const [floor_no, setFloorNo] = useState("");
     const [dateReceived, setDateReceived] = useState("");
+    const [companyName, setCompanyName] = useState('');
+    const [company, setCompany] = useState([]);
 
+    useEffect(() => {
+        api.get(
+            "company/"
+        ).then(response => {
+            setCompany(response.data)
+        }).catch(error => {
+            console.log(error);
+        })
+    }, []);
 
     useEffect(() => {
         
@@ -31,23 +41,6 @@ function AddInventory ({onClose}){
             console.log(error);
         });
     }, []);
-
-
-    useEffect(() => {
-
-        api.get(
-        "products/"
-        )
-        .then(response => {
-        setProducts(response.data);
-        })
-        .catch(error => {
-        console.log(error);
-        });
-
-    }, []);
-
-    
 
     const handleSubmit = async (e) => {
  
@@ -71,8 +64,9 @@ function AddInventory ({onClose}){
                     quantity,
                     brand,
                     description,
-                    shelfNo,
-                    dateReceived
+                    box: boxNo,
+                    dateReceived,
+                    company: companyName
                 }
             );
             alert("added record successfuly")
@@ -95,8 +89,10 @@ function AddInventory ({onClose}){
         <div className="shape shape3"></div>
 
         <form className="official-form" onSubmit={handleSubmit}>
-            <h4>ADD A PART NUMBER</h4>
+            <div className="fill">
+            <label htmlFor="part">Part: </label>
             <input 
+            name="part"
             id="part-no"
             type="text" 
             placeholder="part Number"
@@ -104,6 +100,7 @@ function AddInventory ({onClose}){
             onChange={(e) => setPartNo(e.target.value)}
             />
 
+            <label htmlFor="Floor">Select Floor: </label>
             <select name="" id=""
             value={floor_no}
             onChange={(e) =>
@@ -119,51 +116,76 @@ function AddInventory ({onClose}){
                 ))}
             </select>
 
+            <label htmlFor="Supplier">Select Supplier: </label>
+            <select
+            name="Supplier"
+            placeholder="Supplier"
+            value={companyName}
+            onChange={(e) => 
+                setCompanyName(e.target.value)
+            }>
+                <option value="">Select Company: </option>
+                {company.map((company) => (
+                    <option
+                    key={company.companyName}
+                    value={company.companyName}>
+                        {company.companyName}
+                    </option>
+                ))}
+            </select>
 
+            <label htmlFor="Box No">Select Box No: </label>
             <select 
-            name="" id="shelf-no"
-            value={shelfNo}
-            onChange={(e) => setShelfNo(e.target.value)}
+            name="Box No" id="box-no"
+            value={boxNo}
+            onChange={(e) => setBoxNo(e.target.value)}
             >
-                <option value="shelf No">Select shelf no</option>
-                <Shelfdropdown 
+                <option value="box No">Select box no</option>
+                <Boxdropdown 
                 floorNo = {floor_no}
                 />
             </select>
 
-            <input type="date" 
+            <label htmlFor="Date">Date: </label>
+            <input 
+            name="Date"
+            type="date" 
             value={dateReceived}
             onChange={(e) =>
                 setDateReceived(e.target.value)
             }/>
 
-
+            <label htmlFor="Quantity">Brand: </label>
             <input 
+            name="Quantity"
             placeholder="quantity"
             type="text" 
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
-            /><br />
-
+            />
+            
+            <label htmlFor="description">Description: </label>
             <input 
+            name="description"
             placeholder="description"
             type="text" 
             value={description}
             onChange={(e) => setDesc(e.target.value)}
-            /><br />
+            />
 
+            <label htmlFor="brand">Brand: </label>
             <input 
-            placeholder="brand"
+            name="brand"
             type="text" 
             value={brand}
             onChange={(e) => setBrand(e.target.value)}
-            /><br />
-
+            /> 
+            </div>
             <button type="submit"
             style={{marginBottom: "10px"}}
             className="submit-btn">
                 Add record
-            </button>
+            </button> 
 
             <button
                 type="button"

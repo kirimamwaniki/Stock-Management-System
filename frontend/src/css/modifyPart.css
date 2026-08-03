@@ -55,6 +55,18 @@
         0 20px 40px rgba(0,0,0,.25);        
 }
 
+.modify-form h2{
+    color: white;
+}
+
+.modify-form label{
+    margin-top:30px;
+    display: flex;
+    width: 260px;
+    text-align: left;
+    color: white;
+}
+
 .modify-form input, .modify-form select{
     width:260px;
 

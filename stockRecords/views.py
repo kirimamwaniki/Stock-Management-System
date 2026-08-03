@@ -89,6 +89,39 @@ def get_users(request):
 
 @api_view(["PUT"])
 @permission_classes([IsAuthenticated])
+def password_request(request, id):
+    if not request.user.is_superuser:
+        return Response(
+            {"error": "Not authorized"},
+            status=403
+        )
+
+    try:
+        user = User.objects.get(id = id)
+    except User.DoesNotExist:
+            return Response(
+                {"error": "User not found"},
+                status=404
+            )
+
+    new_password = request.data.get("password")
+
+    if not new_password:
+        return Response(
+            {"error": "Password is required"},
+            status=400
+        )
+
+    user.set_password(new_password)   # Hashes the password
+    user.save()
+
+    return Response(
+        "password updated successfully",
+        status = 204
+    )
+
+@api_view(["PUT"])
+@permission_classes([IsAuthenticated])
 def update_user(request, id):
 
     # Only admins can edit users
@@ -157,6 +190,37 @@ def update_user(request, id):
             }
         }
     )
+
+@api_view(['DELETE'])
+@permission_classes([IsAuthenticated])
+def delete_user(request, pk):
+    if not request.user.is_superuser:
+        return Response(
+            {"error": "Not authorized"},
+            status=403
+        )
+
+    try:
+        user_obj = User.objects.get(username=pk)
+
+    except User.DoesNotExist:
+        return Response(
+            "User not found",
+            status=404
+        )
+
+    user_obj.delete()
+
+    return Response(
+        "User deleted successfully",
+        status = 204
+    )
+
+
+#company
+@api_view(['GET'])
+def get_company(request):
+    pass
 
 #parts
 @api_view(['GET'])
@@ -362,22 +426,16 @@ def delete_case (request, pk):
     )
 
 
-#Shelves
+#Boxes
 @api_view(['GET', 'POST'])
-@permission_classes([IsAuthenticated])
-def get_shelf(request):
+def get_box(request):
 
-    if request.user.profile.role != "admin":
-        return Response(
-            {"error": "Not authorised"},
-            status=403
-        )
 
-    shelves = Shelf.objects.all()
+    boxes = Box.objects.all()
 
     if request.method == 'GET':
-        serializer = shelfSerializer(
-            shelves,
+        serializer = boxSerializer(
+            boxes,
             many = True
         )
 
@@ -385,7 +443,7 @@ def get_shelf(request):
     
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
-def post_shelf(request):
+def post_box(request):
     if request.user.profile.role != "admin":
         return Response(
             {"error": "Not authorised"},
@@ -394,7 +452,7 @@ def post_shelf(request):
 
     if request.method == 'POST':
     
-        serializer = shelfSerializer(
+        serializer = boxSerializer(
             data = request.data
         )
 
@@ -415,7 +473,7 @@ def post_shelf(request):
 
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
-def delete_shelf(request, shelf):
+def delete_box(request, box):
     
     if request.user.profile.role != "admin":
         return Response(
@@ -424,20 +482,38 @@ def delete_shelf(request, shelf):
         )
 
     try:
-        shelf_obj = Shelf.objects.get(shelfNo = shelf)
+        box_obj = Box.objects.get(boxNo = box)
 
-    except Shelf.DoesNotExist:
+    except Box.DoesNotExist:
         return Response(
             "Part not found",
             status=404
         )
 
-    shelf_obj.delete()
+    box_obj.delete()
 
     return Response(
-        "shelf deleted successfuly",
+        "box deleted successfuly",
         status = 204
     )
+
+
+
+
+#company
+@api_view(["GET"])
+def get_company(request):
+
+    comps = Company.objects.all()
+
+    serializer = companySerializer(
+        comps,
+        many = True
+    )
+
+    return Response(serializer.data)
+
+
 
 #floors
 @api_view(["GET"])
@@ -454,7 +530,7 @@ def get_floor(request):
         return Response(serializer.data)
 
 @api_view(["GET"])
-def get_floorShelves(request, floor_no):
+def get_floorBoxes(request, floor_no):
     
     floor = get_object_or_404(Floor, floor_no=floor_no)
     serializer = floorSerializer(floor)

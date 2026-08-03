@@ -29,6 +29,38 @@
     gap:15px;
 }
 
+.excel-btn{
+    background:#217346;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.2s;
+}
+
+.pdf-btn{
+    background:#FF0000;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.2s;
+}
+
+.excel-btn:hover,
+.pdf-btn:hover{
+    transform: translateY(-2px);
+}
+
+.pdf-btn:active,
+.excel-btn:active{
+    transform: translateY(+2px);
+}
+
 .primary-btn{
     background:#3454d1;
     color:white;
@@ -39,6 +71,7 @@
     font-weight:600;
     transition:.2s;
 }
+
 
 .primary-btn:hover{
     background:#2747c5;
@@ -63,7 +96,7 @@
 
 .secondary-btn:active,
 .primary-btn:active{
-    padding: 14px 24px;
+    transform: translateY(+2px)
 }
 
 .inventory-card{

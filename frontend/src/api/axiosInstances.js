@@ -1,23 +1,32 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "http://127.0.0.1:8000/api/"
+    baseURL: "http://127.0.0.1:8000/api/",
 });
 
-api.interceptors.request.use((config) => {
-    const token = localStorage.getItem("access");
 
-    console.log("Token:", token);
+// ========================
+// Request Interceptor
+// ========================
 
-    if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-    }
+api.interceptors.request.use(
+    (config) => {
 
-    console.log("Headers:", config.headers);
+        const token = sessionStorage.getItem("access");
 
-    return config;
-});
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+        }
 
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
+
+
+// ========================
+// Response Interceptor
+// ========================
 
 api.interceptors.response.use(
 
@@ -27,43 +36,73 @@ api.interceptors.response.use(
 
         const originalRequest = error.config;
 
+        // If there is no response (network error)
+        if (!error.response) {
+            return Promise.reject(error);
+        }
+
+        // Don't refresh tokens for authentication endpoints
+        const authEndpoints = [
+            "token/",
+            "token/refresh/",
+        ];
+
         if (
-            error.response?.status === 401 &&
+            authEndpoints.some(endpoint =>
+                originalRequest.url.includes(endpoint)
+            )
+        ) {
+            return Promise.reject(error);
+        }
+
+        // Access token expired
+        if (
+            error.response.status === 401 &&
             !originalRequest._retry
         ) {
 
             originalRequest._retry = true;
 
             const refreshToken =
-                localStorage.getItem("refresh");
+                sessionStorage.getItem("refresh");
+
+            // No refresh token available
+            if (!refreshToken) {
+
+                sessionStorage.clear();
+                window.location.href = "/Login";
+
+                return Promise.reject(error);
+            }
 
             try {
 
                 const response = await axios.post(
                     "http://127.0.0.1:8000/api/token/refresh/",
                     {
-                        refresh: refreshToken
+                        refresh: refreshToken,
                     }
                 );
 
-                localStorage.setItem(
+                const newAccessToken =
+                    response.data.access;
+
+                sessionStorage.setItem(
                     "access",
-                    response.data.access
+                    newAccessToken
                 );
 
                 originalRequest.headers.Authorization =
-                    `Bearer ${response.data.access}`;
+                    `Bearer ${newAccessToken}`;
 
                 return api(originalRequest);
 
-            }
-            catch (refreshError) {
+            } catch (refreshError) {
 
-                localStorage.removeItem("access");
-                localStorage.removeItem("refresh");
-                localStorage.removeItem("role");
+                // Refresh token expired
+                sessionStorage.clear();
 
-                window.location.href = "/";
+                window.location.href = "/Login";
 
                 return Promise.reject(refreshError);
             }
@@ -73,6 +112,7 @@ api.interceptors.response.use(
         return Promise.reject(error);
 
     }
+
 );
 
 export default api;

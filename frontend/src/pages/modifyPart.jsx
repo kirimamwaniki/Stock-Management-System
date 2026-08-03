@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 import { useState } from "react";
 import "../css/modifyPart.css"
 import api from "../api/axiosInstances";
-import Shelfdropdown from "../components/shelfDropdown";
+import Boxdropdown from "../components/boxDropdown";
 
 function Modification ({
     product,
@@ -11,7 +11,7 @@ function Modification ({
 }) {    //initial records in the field
     const [partNo, setPartNo] = useState(product?.partNo || "");
     const [quantity, setQuantity] = useState(product?.quantity || "");
-    const [shelfNo, setShelfNo] = useState(product?.shelfNo || "");
+    const [boxNo, setBoxNo] = useState(product?.boxNo || "");
     const [dateReceived, setDateReceived] = useState(product?.dateReceived || "");
     const [floor_no, setFloorNo] = useState(product?.floor || "");
     //submit modification details
@@ -25,7 +25,7 @@ function Modification ({
                 `product/${partNo}/`,
                 {
                     partNo,
-                    shelfNo,
+                    boxNo,
                     quantity,
                     dateReceived
                 }
@@ -53,22 +53,21 @@ function Modification ({
                 
                 <form action="" className="modify-form" onSubmit={handleSubmit}>
                     
-                    <h4>MODIFY FOR: {partNo}</h4>
+                    <h2>MODIFY FOR: {partNo}</h2>
 
-                    <label htmlFor="quantity-input">
-                        Add quantity
-                    </label>
+                    <label htmlFor="Quantity">Modify Quantity: </label>
                     <input type="text" 
+                    placeholder="Modify quantity"
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
                     />
 
                     <select name="" 
-                    value={shelfNo}
-                    onChange={(e) => setShelfNo(e.target.value)}
+                    value={boxNo}
+                    onChange={(e) => setBoxNo(e.target.value)}
                     >
-                        <option value="Shelf">Select Shelf</option>
-                        <Shelfdropdown 
+                        <option value="Box">Select Box</option>
+                        <Boxdropdown 
                         floorNo={floor_no}/>
                     </select>
 
@@ -89,7 +88,6 @@ function Modification ({
                         Cancel
                     </button>
 
-                    <Link className="case-link"> <i> ADD A CASE</i></Link>
                 </form>
 
         </div>

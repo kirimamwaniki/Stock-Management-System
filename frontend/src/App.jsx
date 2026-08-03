@@ -1,8 +1,10 @@
 import { Routes, Route } from 'react-router-dom';
 import React from 'react';
+import { Navigate } from 'react-router-dom';
+
 import AddInventory from './pages/addInventory';
 import Home from './pages/home';
-import AddShelf from './pages/addShelf';
+import AddBox from './pages/addBox';
 import CaseNo from './pages/caseNumbers';
 import Modification from './pages/modifyPart';
 import AddCase from './pages/addCase';
@@ -18,6 +20,10 @@ function App() {
     <div>
       <main className='main-content'>
         <Routes>
+          <Route
+          path="/"
+          element={<Navigate to="/Login" replace />}
+          />
           <Route path='/Login' element={<Login />} 
           />
 
@@ -39,9 +45,9 @@ function App() {
             </ProtectedRoutes>
             }/>
 
-          <Route path='/addShelf/:floor_no' element={
+          <Route path='/addBox/:floor_no' element={
             <ProtectedRoutes>
-            <AddShelf /> 
+            <AddBox /> 
             </ProtectedRoutes>
           } />
 

@@ -23,11 +23,6 @@
     color:#6c757d;
 }
 
-.case-buttons{
-    display:flex;
-    gap:15px;
-}
-
 .case-card{
     background:white;
     border-radius:18px;

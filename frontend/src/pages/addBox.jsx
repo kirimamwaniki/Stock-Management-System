@@ -4,37 +4,37 @@ import api from "../api/axiosInstances";
 import { useParams } from "react-router-dom";
 
 
-function AddShelf ({onClose, shelfUpdates, shelves}) {
-    const [shelf_ID, addShelfNo] = useState("")
+function AddBox ({onClose, boxUpdates, boxes}) {
+    const [box_ID, addBoxNo] = useState("")
 
     const { floor_no } = useParams();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const shelfConfirm = shelves.find(
-            shelf => shelf.shelf_ID === shelf_ID
+        const boxConfirm = boxes.find(
+            box => box.box_ID === box_ID
         )
 
-        if (shelfConfirm) {
-            alert("shelf already exists");
+        if (boxConfirm) {
+            alert("box already exists");
             return;
         }
 
         try {
 
             const response = await api.post(
-                "postShelf/",
+                "postBox/",
                 {
-                    shelf_ID,
-                    floor_no
+                    box_ID,
+                    floor: floor_no
                 }
             );
 
-            alert("added shelf")
+            alert("added box")
             console.log(response.data);
             const updated = await api.get(`floor/${floor_no}`);
-            shelfUpdates(updated.data.shelves)
+            boxUpdates(updated.data.boxes)
             onClose();
 
         } catch(error) {
@@ -51,17 +51,17 @@ function AddShelf ({onClose, shelfUpdates, shelves}) {
         <div className="shape shape3"></div>
             <form className="official-form" onSubmit={handleSubmit}>
                 <div>
-                <h1>Add shelf for floor {floor_no}</h1>
+                <h1>Add box for floor {floor_no}</h1>
             </div>
                 <input type="text" 
-                placeholder="Shelf Number"
-                    value={shelf_ID}
-                    onChange={(e) => addShelfNo(e.target.value)}
+                placeholder="Box Number"
+                    value={box_ID}
+                    onChange={(e) => addBoxNo(e.target.value)}
                 /> 
                 
                 <button type="submit"
                 className="submit-btn"
-                style={{marginBottom: "15px"}}>Add Shelf</button>
+                style={{marginBottom: "15px"}}>Add Box</button>
 
                 <button
                 onClick={onClose}
@@ -73,4 +73,4 @@ function AddShelf ({onClose, shelfUpdates, shelves}) {
     </div>
 } 
 
-export default AddShelf
+export default AddBox

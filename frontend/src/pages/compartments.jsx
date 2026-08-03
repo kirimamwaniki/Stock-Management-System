@@ -13,7 +13,7 @@ function Compartments(){
     const [currentPage, setCurrentPage] = useState(1);
     const [showModal, setShowModal] = useState(false);
 
-    const role = localStorage.getItem("role");
+    const role = sessionStorage.getItem("role");
     const recordsPerPage = 5;
     
     useEffect (() => {
@@ -106,7 +106,7 @@ function Compartments(){
                         <tr>
                             <th>Location ID</th>
                             <th>Floor No</th>
-                            <th>No of Shelfs</th>
+                            <th>No of Boxes</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -116,7 +116,7 @@ function Compartments(){
                             <tr key={item.floor_no}>
                                 <td>{item.location_ID}</td>
                                 <td>Floor {item.floor_no}</td>
-                                <td>{item.shelfs_count}</td>
+                                <td>{item.boxes_count}</td>
                                 <td>
                                     <Link
                                     to={`/floor/${item.floor_no}`}>

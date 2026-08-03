@@ -9,6 +9,7 @@ function AddCase({onClose, Cases, setCases}) {
     const [caseNo, setCaseNo] = useState("");
     const [partNo, setPartNo] = useState("");
     const [dateSupplied, setDate] = useState ("");
+    const [Delivered_to, setDeliveredTo] = useState("");
     //sets the values requested from the db to the state
     useEffect( () => {
 
@@ -46,7 +47,8 @@ function AddCase({onClose, Cases, setCases}) {
                         partNo,
                         quantity,
                         caseNo,
-                        dateSupplied
+                        dateSupplied,
+                        Delivered_to
                     }
                 )
 
@@ -116,6 +118,13 @@ function AddCase({onClose, Cases, setCases}) {
             onChange={(e) => 
                 setDate(e.target.value)
             }/>
+
+            <input type="text"
+            placeholder="Delivered to"
+            value={Delivered_to}
+            onChange={(e) =>
+                setDeliveredTo(e.target.value)
+            } />
 
             <input type="text" 
             placeholder="Case number"

@@ -35,6 +35,21 @@
         0 20px 40px rgba(0,0,0,.25);
 }
 
+.fill{
+    display:grid;
+    grid-template-columns: auto auto;
+}
+
+.official-form label{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: white;
+    text-align: center;  
+    margin-top: auto;
+    margin-bottom: auto;  
+}
+
 .official-form input, .official-form select{
     width:260px;
 
@@ -93,5 +108,5 @@
 }
 
 .submit-btn:active{
-    padding: 5px;
+    transform: translateY(+2px)
 }

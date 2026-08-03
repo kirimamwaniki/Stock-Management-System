@@ -12,7 +12,7 @@ function Navbar() {
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(null);
 
-  const role = localStorage.getItem('role');
+  const role = sessionStorage.getItem('role');
 
   useEffect(() => {
 

@@ -38,6 +38,16 @@ urlpatterns = [
         update_user
     ),
 
+    path(
+        "deleteUser/<str:pk>/",
+        delete_user
+    ),
+
+    path(
+        "passChange/<str:pk>/",
+        password_request
+    ),
+
 
 #part
     path(
@@ -65,13 +75,21 @@ urlpatterns = [
 
 
 
+#company
+path("company/",
+     get_company
+    ),
+
+
+
+
 #floor
     path("floor/",
         get_floor
     ),
 
     path("floor/<int:floor_no>",
-            get_floorShelves
+            get_floorBoxes
     ),
 
     path("postFloor/",
@@ -79,16 +97,16 @@ urlpatterns = [
     ),
 
 
-#shelves
-    path("shelf/", 
-         get_shelf
+#Box
+    path("box/", 
+         get_box
     ),
 
-    path("postShelf/",
-         post_shelf),
+    path("postBox/",
+         post_box),
 
-    path("deleteShelf/<str:shelf>/",
-         delete_shelf),
+    path("deleteBox/<str:box>/",
+         delete_box),
 
 
 #cases

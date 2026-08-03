@@ -40,6 +40,5 @@
 }
 
 .next:active, .previous:active{
-    padding: 5px;
-    font-size: 14px;
+    transform: translateY(+2px);
 }

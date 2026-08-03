@@ -1,6 +1,6 @@
 import "../css/table.css";
 import { Link } from "react-router-dom";
-import Shelfdropdown from "./shelfDropdown";
+import Boxdropdown from "./boxDropdown";
 import { useState, useEffect } from "react";
 import api from "../api/axiosInstances";
 
@@ -8,10 +8,21 @@ function InventoryList({ products, setProducts, setShowModal,
     setSelectedProduct }) {
 
     const [filteredProducts, setFilteredProducts] = useState(products);
-    const [selectedShelf, setSelectedShelf] = useState("");
+    const [selectedBox, setSelectedBox] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [boxes, setBoxes] = useState([]);
 
-    const role = localStorage.getItem("role");
+    const role = sessionStorage.getItem("role");
+    
+    useEffect(() => {
+        api.get(
+            "box/"
+        ).then(response =>{
+            setBoxes(response.data);
+        }).catch(error => {
+            console.log(error);
+        })
+    }, []);
 
     useEffect(() => {
         setFilteredProducts(products);
@@ -39,19 +50,19 @@ function InventoryList({ products, setProducts, setShowModal,
         pageNumbers.push(i);
     }
 
-    const handleShelfChange = (e) => {
+    const handleBoxChange = (e) => {
 
-        const shelf = e.target.value;
+        const box = e.target.value;
 
-        setSelectedShelf(shelf);
+        setSelectedBox(box);
         setCurrentPage(1);
 
-        if (shelf === "") {
+        if (box === "") {
             setFilteredProducts(products);
         } else {
             setFilteredProducts(
                 products.filter(
-                    product => product.shelf_ID === shelf
+                    product => product.boxNo === box
                 )
             );
         }
@@ -98,14 +109,20 @@ function InventoryList({ products, setProducts, setShowModal,
                         <th>
                             <select
                                 className="Shelf-filter"
-                                value={selectedShelf}
-                                onChange={handleShelfChange}
+                                value={selectedBox}
+                                onChange={handleBoxChange}
                             >
                                 <option value="">
-                                    SHELF NO
+                                    BOX NO
                                 </option>
 
-                                <Shelfdropdown />
+                                {boxes.map((box) => (
+                                    <option
+                                    key={box.boxNo}
+                                    value={box.boxNo}>
+                                        {box.box_ID}
+                                    </option>
+                                ))}
                             </select>
                         </th>
 
@@ -130,7 +147,7 @@ function InventoryList({ products, setProducts, setShowModal,
                             <tr key={product.partNo}>
 
                                 <td>{product.partNo}</td>
-                                <td>{product.shelf_ID}</td>
+                                <td>{product.box_ID}</td>
                                 <td>{product.description}</td>
                                 <td>{product.brand}</td>
                                 <td>{product.dateReceived}</td>

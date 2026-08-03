@@ -6,29 +6,29 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import api from "../api/axiosInstances";
 import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
-import AddShelf from "./addShelf";
+import AddBox from "./addBox";
 
 function FloorPage(){
-    const[shelves, setShelves] = useState([]);
+    const[boxes, setBoxes] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
     const [showModal, setShowModal] = useState(false);
 
     const { floor_no } = useParams();
-    const role = localStorage.getItem("role");
+    const role = sessionStorage.getItem("role");
     const recordsPerPage = 5;
 
     useEffect(() => {
         api.get
         (`floor/${floor_no}`)
         .then((response) => {
-                setShelves(response.data.shelves);
+                setBoxes(response.data.boxes);
             })
             .catch((error) => console.log(error));
     }, []);
 
-    const filteredShelves = shelves.filter(shelf =>
-        String(shelf.shelfNo)
+    const filteredBoxes = boxes.filter(box =>
+        String(box.boxNo)
             .toLowerCase()
             .includes(searchTerm.toLowerCase())
     );
@@ -36,10 +36,10 @@ function FloorPage(){
     const lastIndex = currentPage * recordsPerPage;
     const firstIndex = lastIndex - recordsPerPage;
 
-    const currentRecords = filteredShelves.slice(firstIndex, lastIndex);
+    const currentRecords = filteredBoxes.slice(firstIndex, lastIndex);
 
     const totalPages = Math.ceil(
-        filteredShelves.length / recordsPerPage
+        filteredBoxes.length / recordsPerPage
     );
 
     const pageNumbers = [];
@@ -48,10 +48,10 @@ function FloorPage(){
         pageNumbers.push(i);
     }
 
-    const deleteProduct = async (shelfNo) => {
+    const deleteProduct = async (boxNo) => {
 
         const confirmed = window.confirm(
-            `Delete ${shelfNo}?`
+            `Delete ${boxNo}?`
         );
 
         if (!confirmed) return;
@@ -59,12 +59,12 @@ function FloorPage(){
         try {
 
             await api.delete(
-                `/deleteShelf/${shelfNo}/`
+                `/deleteBox/${boxNo}/`
             );
 
-            setShelves(
-                shelves.filter(
-                    shelf => shelf.shelfNo !== shelfNo
+            setBoxes(
+                boxes.filter(
+                    box => box.boxNo !== boxNo
                 )
             );
 
@@ -109,15 +109,15 @@ function FloorPage(){
                                 setShowModal(true)
                             }
                             >
-                                + Add Shelf
+                                + Add Box
                             </button>
                         )}
 
                         {showModal && (
-                            <AddShelf
+                            <AddBox
                             onClose={() => setShowModal(false)}
-                            shelfUpdates={setShelves}
-                            shelves={shelves} />
+                            boxUpdates={setBoxes}
+                            boxes={boxes} />
                         )}
 
                     </div>
@@ -127,7 +127,7 @@ function FloorPage(){
                 <table className="floor-table">
                     <thead>
                         <tr>
-                            <th>Shelf No</th>
+                            <th>Box No</th>
                             <th>available parts</th>
                             {role === 'admin' &&(
                             <th>Actions</th>
@@ -136,29 +136,38 @@ function FloorPage(){
                     </thead>
 
                     <tbody>
-                        {currentRecords.map((item) => (
-                            <tr key={item.shelfNo}>
-                                <td>{item.shelf_ID}</td>
-                                <td>{item.parts_count}</td>
+                        {currentRecords.length > 0 ? (
+                            currentRecords.map((item) => (
+                                <tr key={item.boxNo}>
+                                    <td>{item.box_ID}</td>
+                                    <td>{item.parts_count}</td>
 
-                                {role === 'admin' && (
-                                <td>
-                                    <button
-                                    className="action-btn"
-                                        onClick={() => deleteProduct(item.shelfNo)}
-                                    >
-                                        🗑️
-                                    </button>
-                                    <span className="tooltip-text">Delete</span>
-                                </td>
+                                    {role === 'admin' && (
+                                    <td>
+                                        <button
+                                        className="action-btn"
+                                            onClick={() => deleteProduct(item.boxNo)}
+                                        >
+                                            🗑️
+                                        </button>
+                                        <span className="tooltip-text">Delete</span>
+                                    </td>
 
-                                )}
+                                    )}
 
-                            </tr>
-                        ))}
+                                </tr>))
+                            ):(
+                                <tr>
+                            <td colSpan={role === "admin" ? 8 : 7}>
+                                No records found.
+                            </td>
+                        </tr>
+                            )
+                        }
                     </tbody>
                 </table>
-
+                
+                {totalPages > 1 &&(
                 <div className="pagination">
                     <button
                         disabled={currentPage === 1}
@@ -186,7 +195,7 @@ function FloorPage(){
                         Next
                     </button>
                 </div>
-
+                )}
             </div>
         </div>
         </>
