@@ -89,7 +89,7 @@ def get_users(request):
 
 @api_view(["PUT"])
 @permission_classes([IsAuthenticated])
-def password_request(request, id):
+def password_request(request, pk):
     if not request.user.is_superuser:
         return Response(
             {"error": "Not authorized"},
@@ -97,7 +97,7 @@ def password_request(request, id):
         )
 
     try:
-        user = User.objects.get(id = id)
+        user = User.objects.get(username = pk)
     except User.DoesNotExist:
             return Response(
                 {"error": "User not found"},
