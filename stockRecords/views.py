@@ -9,12 +9,8 @@ from rest_framework.response import Response
 from rest_framework.decorators import api_view
 
 
-def test_api(response):
-    return JsonResponse(
-        {
-            "message" : "Hello from Django"
-        }
-    )
+def react(request):
+    return render(request, "index.html")
 
 #user
 @api_view(['GET'])
