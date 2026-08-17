@@ -74,8 +74,22 @@ urlpatterns = [
 
 
 #company
-path("company/",
-     get_company
+    path("company/",
+        get_company
+    ),
+
+    path(
+        "postCompany/",
+        post_company
+    ),
+
+    path(
+        "updateCompany/<str:pk>/",
+        update_company
+    ),
+
+    path("deleteCompany/<str:pk>/",
+        delete_company
     ),
 
 

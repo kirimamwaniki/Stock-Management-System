@@ -7,13 +7,16 @@ import Boxdropdown from "../components/boxDropdown";
 function Modification ({
     product,
     onClose,
-    setProducts
+    setProducts,
+    companies
 }) {    //initial records in the field
     const [partNo, setPartNo] = useState(product?.partNo || "");
     const [quantity, setQuantity] = useState(product?.quantity || "");
     const [boxNo, setBoxNo] = useState(product?.boxNo || "");
     const [dateReceived, setDateReceived] = useState(product?.dateReceived || "");
     const [floor_no, setFloorNo] = useState(product?.floor || "");
+    const [companyName, setCompany] = useState(product?.companyName || "");
+
     //submit modification details
     const handleSubmit = async (e) => {
 
@@ -27,7 +30,8 @@ function Modification ({
                     partNo,
                     boxNo,
                     quantity,
-                    dateReceived
+                    dateReceived,
+                    companyName
                 }
             );
 
@@ -70,6 +74,21 @@ function Modification ({
                         <Boxdropdown 
                         floorNo={floor_no}/>
                     </select>
+
+                    <select name="" 
+                    value={companyName}
+                    onChange={(e) => setCompany(e.target.value)}
+                    >
+                        <option value="Box">Select company</option>
+                        {companies.map((company) => (
+                            <option
+                            key={company.companyName}
+                            value={company.companyName}>
+                                {company.companyName}
+                            </option>
+                        ))}
+                    </select>
+
 
                     <input type="date" 
                     value={dateReceived}

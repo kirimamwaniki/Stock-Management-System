@@ -9,7 +9,7 @@ import { useParams } from "react-router-dom";
 import AddBox from "./addBox";
 
 function FloorPage(){
-    const[boxes, setBoxes] = useState([]);
+    const [boxes, setBoxes] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
     const [showModal, setShowModal] = useState(false);

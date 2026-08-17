@@ -108,6 +108,7 @@ function UserPage({onClose}){
                         </button>
                     )}
 
+
                     {showModalAdd && (
                     <CreateUser
                         onClose={() => setShowModalAdd(false)} 
@@ -143,7 +144,6 @@ function UserPage({onClose}){
                         <tr>
                             <th>Username</th>
                             <th>Role</th>
-                            <th>Staff</th>
                             <th>Superuser</th>
                             <th>Actions</th>
                         </tr>
@@ -156,7 +156,6 @@ function UserPage({onClose}){
                             <tr key={user.id}>
                                 <td>{user.username}</td>
                                 <td>{user.role}</td>
-                                <td>{user.is_staff ? "Yes" : "No"}</td>
                                 <td>{user.is_superuser ? "Yes" : "No"}</td>
                                 <td>
                                     <button

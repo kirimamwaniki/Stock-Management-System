@@ -29,11 +29,21 @@ function Home() {
     const [showModal, setShowModal] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [showModalAdd, setShowModalAdd] = useState(false);
-
+    const [companies, setCompanies] = useState([]);
 
     const role = sessionStorage.getItem("role");
 
-
+    useEffect(() => {
+        api.get(
+            'company/'
+        ).then(response => {
+            setCompanies(response.data)
+        }).catch(error => {
+            console.log(error);
+            
+        })
+    }, []);
+    
     useEffect(() => {
 
         const token = localStorage.getItem(
@@ -370,6 +380,7 @@ function Home() {
                     </button>
                 )}
 
+
                 {showModalAdd && (
                 <AddInventory
                     onClose={() => setShowModalAdd(false)}
@@ -414,6 +425,7 @@ function Home() {
                 product={selectedProduct}
                 onClose={() => setShowModal(false)}
                 setProducts={setProducts}
+                companies={companies}
             />
             )}
 

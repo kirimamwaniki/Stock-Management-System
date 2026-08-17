@@ -11,9 +11,21 @@ function InventoryList({ products, setProducts, setShowModal,
     const [selectedBox, setSelectedBox] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
     const [boxes, setBoxes] = useState([]);
+    const [companies, setCompanies] = useState([]);
+    const [company, setSelectedCompany] = useState("");
 
     const role = sessionStorage.getItem("role");
     
+    useEffect( () => {
+        api.get('company/')
+        .then(response => {
+            setCompanies(response.data)
+        }).catch(error => {
+            console.log(error);
+            
+        })
+    }, []);
+
     useEffect(() => {
         api.get(
             "box/"
@@ -68,6 +80,22 @@ function InventoryList({ products, setProducts, setShowModal,
         }
     };
 
+    const filterCompany = (e) => {
+        const company = e.target.value;
+
+        setSelectedCompany(company);
+        setCurrentPage(1);
+        if(company === ""){
+            setFilteredProducts(products);
+        }else{
+            setFilteredProducts(
+                products.filter(
+                    product => product.company === company
+                )
+            )
+        }
+    }
+
     const deleteProduct = async (partNo) => {
 
         const confirmed = window.confirm(
@@ -100,155 +128,177 @@ function InventoryList({ products, setProducts, setShowModal,
 
     return (
         <>
-            <table className="inventory-table">
+        <div className="filter">
+            <label htmlFor="company">filter company: </label>
+            <select 
+            className="company"
+            value={company}
+            onChange={filterCompany}>
+                <option
+                value="">Select Company</option>
+                {companies.map((company) => (
 
-                <thead>
-                    <tr>
-                        <th>Part No</th>
+                    <option
+                    key={company.companyName}
+                    value={company.companyName}>
+                        {company.companyName}
+                    </option>
+                ))}
 
-                        <th>
-                            <select
-                                className="Shelf-filter"
-                                value={selectedBox}
-                                onChange={handleBoxChange}
-                            >
-                                <option value="">
-                                    BOX NO
-                                </option>
+            </select> 
+            
+            <label htmlFor="box"> Select Box no: </label>
+            <select
+                value={selectedBox}
+                onChange={handleBoxChange}
+            >
+                <option value="">
+                    Box No
+                </option>
 
-                                {boxes.map((box) => (
-                                    <option
-                                    key={box.boxNo}
-                                    value={box.boxNo}>
-                                        {box.box_ID}
-                                    </option>
-                                ))}
-                            </select>
-                        </th>
+                {boxes.map((box) => (
+                    <option
+                    key={box.boxNo}
+                    value={box.boxNo}>
+                        {box.box_ID}
+                    </option>
+                ))}
+            </select>
 
-                        <th>Description</th>
-                        <th>Brand</th>
-                        <th>Date Received</th>
-                        <th>Quantity</th>
-                        <th>Floor</th>
+        </div>
 
-                        {role === "admin" && (
-                            <th>Actions</th>
-                        )}
-                    </tr>
-                </thead>
+        <table className="inventory-table">
 
-                <tbody>
+            <thead>
+                <tr>
+                    <th>Airway bill</th>
+                    <th>Part No</th>
 
-                    {currentRecords.length > 0 ? (
+                    <th>Box No</th>
 
-                        currentRecords.map((product) => (
+                    <th>Description</th>
+                    <th>Brand</th>
+                    <th>Date Received</th>
+                    <th>Quantity</th>
+                    <th>Floor</th>
 
-                            <tr key={product.partNo}>
+                    {role === "admin" && (
+                        <th>Actions</th>
+                    )}
+                </tr>
+            </thead>
 
-                                <td>{product.partNo}</td>
-                                <td>{product.box_ID}</td>
-                                <td>{product.description}</td>
-                                <td>{product.brand}</td>
-                                <td>{product.dateReceived}</td>
-                                <td>{product.quantity}</td>
-                                <td>{product.floor}</td>
+            <tbody>
 
-                                {role === "admin" && (
-                                    <td>
+                {currentRecords.length > 0 ? (
 
-                                        <div className="tooltip-container">
+                    currentRecords.map((product) => (
 
-                                            <button
-                                                className="action-btn"
-                                                onClick={() => {
-                                                    setSelectedProduct(product);
-                                                    setShowModal(true);
-                                                }}
-                                            >
-                                                ✏️
-                                            </button>
+                        <tr key={product.partNo}>
+                            <td>{product.airway}</td>
+                            <td>{product.partNo}</td>
+                            <td>{product.box_ID}</td>
+                            <td>{product.description}</td>
+                            <td>{product.brand}</td>
+                            <td>{product.dateReceived}</td>
+                            <td>{product.quantity}</td>
+                            <td>{product.floor}</td>
 
-                                            <span className="tooltip-text">
-                                                Modify
-                                            </span>
+                            {role === "admin" && (
+                                <td>
 
-                                        </div>
+                                    <div className="tooltip-container">
 
-                                        <div
-                                            className="tooltip-container"
-                                            style={{ marginRight: "10px" }}
+                                        <button
+                                            className="action-btn"
+                                            onClick={() => {
+                                                setSelectedProduct(product);
+                                                setShowModal(true);
+                                            }}
                                         >
+                                            ✏️
+                                        </button>
 
-                                            <button
-                                                className="action-btn"
-                                                onClick={() => deleteProduct(product.partNo)}
-                                            >
-                                                🗑️
-                                            </button>
+                                        <span className="tooltip-text">
+                                            Modify
+                                        </span>
 
-                                            <span className="tooltip-text">
-                                                Delete
-                                            </span>
+                                    </div>
 
-                                        </div>
+                                    <div
+                                        className="tooltip-container"
+                                        style={{ marginRight: "10px" }}
+                                    >
 
-                                    </td>
-                                )}
+                                        <button
+                                            className="action-btn"
+                                            onClick={() => deleteProduct(product.partNo)}
+                                        >
+                                            🗑️
+                                        </button>
 
-                            </tr>
+                                        <span className="tooltip-text">
+                                            Delete
+                                        </span>
 
-                        ))
+                                    </div>
 
-                    ) : (
+                                </td>
+                            )}
 
-                        <tr>
-                            <td colSpan={role === "admin" ? 8 : 7}>
-                                No records found.
-                            </td>
                         </tr>
 
-                    )}
+                    ))
 
-                </tbody>
+                ) : (
 
-            </table>
+                    <tr>
+                        <td colSpan={role === "admin" ? 8 : 7}>
+                            No records found.
+                        </td>
+                    </tr>
 
-            {totalPages > 1 && (
+                )}
 
-                <div className="pagination">
+            </tbody>
+
+        </table>
+
+        {totalPages > 1 && (
+
+            <div className="pagination">
+
+                <button
+                    className="previous"
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                >
+                    Previous
+                </button>
+
+                {pageNumbers.map((page) => (
 
                     <button
-                        className="previous"
-                        disabled={currentPage === 1}
-                        onClick={() => setCurrentPage(currentPage - 1)}
+                        key={page}
+                        className={currentPage === page ? "active" : ""}
+                        onClick={() => setCurrentPage(page)}
                     >
-                        Previous
+                        {page}
                     </button>
 
-                    {pageNumbers.map((page) => (
+                ))}
 
-                        <button
-                            key={page}
-                            className={currentPage === page ? "active" : ""}
-                            onClick={() => setCurrentPage(page)}
-                        >
-                            {page}
-                        </button>
+                <button
+                    className="next"
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                >
+                    Next
+                </button>
 
-                    ))}
+            </div>
 
-                    <button
-                        className="next"
-                        disabled={currentPage === totalPages}
-                        onClick={() => setCurrentPage(currentPage + 1)}
-                    >
-                        Next
-                    </button>
-
-                </div>
-
-            )}
+        )}
 
         </>
     );

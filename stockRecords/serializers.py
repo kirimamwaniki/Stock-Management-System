@@ -40,17 +40,14 @@ class partSerializer(serializers.ModelSerializer):
             'description',
             'brand',
             'company',
+            'airway'
         ]
 
 class companySerializer(serializers.ModelSerializer):
-    parts = partSerializer(
-        many = True
-    )
     class Meta:
         model = Company
         fields = [
             "companyName",
-            "parts",
         ]
 
 class boxSerializer(serializers.ModelSerializer):

@@ -64,8 +64,8 @@ function CreateUser({onClose, users, setUsers}){
                     setRole(e.target.value)
                 } >
                     <option value="">Select Role</option>
-                    <option value="Staff">Staff</option>
-                    <option value="Admin"
+                    <option value="staff">Staff</option>
+                    <option value="admin"
                     >Admin</option>
                 </select>
 

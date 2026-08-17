@@ -73,6 +73,14 @@ function Navbar() {
                 Users
               </NavLink>
             )}
+
+            {role === 'admin' && (
+              <NavLink to='/companies' className={({ isActive }) =>
+              isActive ? "links active" : "links"}>
+                Companys
+              </NavLink>
+            )}
+
         </div>
 
         <div className="right-corner">

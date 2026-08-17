@@ -5,7 +5,7 @@ import api from "../api/axiosInstances";
 function AddFloor ({onClose, Floors, setFloors}){
 
     const [floor_no, setFloorNo] = useState("");
-    const [location_ID, setLocation] = useState("");
+    const [location_ID, setLocation] = useState("BFR_590");
 
     const handleSubmit = async (e) => {
         e.preventDefault();

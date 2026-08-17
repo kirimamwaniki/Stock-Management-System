@@ -61,6 +61,7 @@ class Company(models.Model):
 
 class Part(models.Model):
     partNo = models.CharField(max_length=50, primary_key=True, unique=True)
+    airway = models.IntegerField(default=0)
     box = models.ForeignKey(
         Box, 
         on_delete=models.CASCADE

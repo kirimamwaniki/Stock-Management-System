@@ -1,11 +1,14 @@
+import "../css/head.css";
+import "../css/addInventory.css"
+
 import { Link } from "react-router-dom"
 import { useState, useEffect } from "react"
 import api from "../api/axiosInstances";
 import { useLocation } from "react-router-dom";
+
 import Modification from "./modifyPart";
 import Boxdropdown from "../components/boxDropdown";
-import "../css/head.css";
-import "../css/addInventory.css"
+
 
 
 function AddInventory ({onClose, setProducts, products}){
@@ -19,6 +22,7 @@ function AddInventory ({onClose, setProducts, products}){
     const [floor_no, setFloorNo] = useState("");
     const [dateReceived, setDateReceived] = useState("");
     const [companyName, setCompanyName] = useState('');
+    const [airway, setAirway] = useState("");
     const [company, setCompany] = useState([]);
 
     useEffect(() => {
@@ -98,6 +102,16 @@ function AddInventory ({onClose, setProducts, products}){
             placeholder="part Number"
             value={partNo}
             onChange={(e) => setPartNo(e.target.value)}
+            />
+
+            <label htmlFor="airway">Airway Bill: </label>
+            <input 
+            name="airway"
+            type="text" 
+            placeholder="Airway Bill"
+            value={airway}
+            onChange={(e) => setAirway(e.target.value)}
+            required
             />
 
             <label htmlFor="Floor">Select Floor: </label>

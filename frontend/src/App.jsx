@@ -14,6 +14,7 @@ import Compartments from './pages/compartments';
 import FloorPage from './pages/floorPage';
 import CreateUser from './pages/createUser';
 import UserPage from './pages/userPage';
+import Company from './pages/companys';
 
 function App() {
   return (
@@ -26,6 +27,9 @@ function App() {
           />
           <Route path='/Login' element={<Login />} 
           />
+
+          <Route path='/companies' 
+          element={<Company />} />
 
           <Route path='/UserCreation' 
           element={<UserPage />}

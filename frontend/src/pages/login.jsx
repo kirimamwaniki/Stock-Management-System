@@ -12,46 +12,52 @@ function Login (){
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
 
     
     const handleSubmit = async (e) => {
-    e.preventDefault();
+        e.preventDefault();
+        setLoading(true);
 
-    try {
+        try {
 
-        console.log("Logging in...");
+            console.log("Logging in...");
 
-        const response = await api.post("token/", {
-            username,
-            password
-        });
+            const response = await api.post("token/", {
+                username,
+                password
+            });
 
-        console.log("Login response:", response.data);
+            console.log("Login response:", response.data);
 
-        sessionStorage.setItem("access", response.data.access);
-        sessionStorage.setItem("refresh", response.data.refresh);
+            sessionStorage.setItem("access", response.data.access);
+            sessionStorage.setItem("refresh", response.data.refresh);
 
-        console.log("Fetching user...");
+            console.log("Fetching user...");
 
-        const userResponse = await api.get("user/");
+            const userResponse = await api.get("user/");
 
-        console.log("User response:", userResponse.data);
+            console.log(userResponse.data.role)
 
-        sessionStorage.setItem("role", userResponse.data.role);
+            alert("Login successful");
 
-        sessionStorage.setItem("superuser", userResponse.data.Superuser);
+            console.log("User response:", userResponse.data);
 
-        alert("Login successful");
+            sessionStorage.setItem("role", userResponse.data.role);
 
-        window.location.href = "/Home";
+            sessionStorage.setItem("superuser", userResponse.data.Superuser);
 
-    } catch (error) {
-        alert("wrong password or credentials");
-        console.log("ERROR:");
-        console.log(error.response);
-        console.log(error.response?.data);
+            window.location.href = "/Home";
 
-    }
+        } catch (error) {
+            alert("wrong password or credentials");
+            console.log("ERROR:");
+            console.log(error.response);
+            console.log(error.response?.data);
+
+        }finally {
+            setLoading(false);
+        }
 };
 
     return(
@@ -88,10 +94,18 @@ function Login (){
 
                     <button
                         type="submit"
-                        onClick={() => console.log("Button clicked")}
+                        disabled={loading}
                     >
-                        LOGIN
-                    </button>
+                        {loading ? (
+                            <>
+                                <span className="spinner"></span>
+                                Logging in...
+                            </>
+                        ) : (
+                            "Login"
+                        )}
+                    </button>    
+
                 </form>
 
         </div>

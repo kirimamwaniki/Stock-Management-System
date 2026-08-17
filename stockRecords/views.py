@@ -213,10 +213,7 @@ def delete_user(request, pk):
     )
 
 
-#company
-@api_view(['GET'])
-def get_company(request):
-    pass
+
 
 #parts
 @api_view(['GET'])
@@ -322,8 +319,6 @@ def patch_part(request, pk):
         serializer.errors,
         status=400
     )
-    
-
     
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
@@ -509,6 +504,93 @@ def get_company(request):
 
     return Response(serializer.data)
 
+@api_view(['DELETE'])
+@permission_classes([IsAuthenticated])
+def delete_company(request, pk):
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
+
+    try: 
+        company = Company.objects.get(companyName = pk)
+
+    except Company.DoesNotExist:
+        return Response(
+            "Company not found",
+            status=404
+        )
+
+    company.delete()
+
+    return Response(
+        "Company deleted successfully",
+        status=204
+    )
+
+@api_view(['PUT'])
+@permission_classes([IsAuthenticated])
+def update_company(request, pk):
+    if request.user.profile.role != "admin":
+        return Response(
+            {"error": "Not authorised"},
+            status=403
+        )
+
+    try: 
+        company = Company.objects.get(companyName = pk)
+
+    except Company.DoesNotExist:
+        return Response(
+            "Company not found",
+            status=404
+        )
+
+    serializer = companySerializer(
+        company,
+        data = request.data,
+        partial = True
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+
+    return Response(
+        serializer.errors,
+        status=400
+    )
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def post_company(request):
+    if request.user.profile.role != 'admin':
+        return Response(
+            {"error: not authorised"},
+            status=403
+        )
+
+    serializer = companySerializer(
+        data = request.data
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+
+        return Response(
+            serializer.data,
+            status=201
+        )
+        
+    print(serializer.errors)
+    return Response(
+        serializer.errors,
+        status=400
+    )
+
+
+    
 
 
 #floors
