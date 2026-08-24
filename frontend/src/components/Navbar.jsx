@@ -81,6 +81,13 @@ function Navbar() {
               </NavLink>
             )}
 
+            <NavLink to="/guide" className={({ isActive }) =>
+              isActive ? "links active" : "links"
+            }>
+              Guide
+            </NavLink>
+
+
         </div>
 
         <div className="right-corner">

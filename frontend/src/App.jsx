@@ -15,6 +15,8 @@ import FloorPage from './pages/floorPage';
 import CreateUser from './pages/createUser';
 import UserPage from './pages/userPage';
 import Company from './pages/companys';
+import Install from './pages/guides/installApp';
+import Guide from './pages/Guide';
 
 function App() {
   return (
@@ -38,6 +40,12 @@ function App() {
           <Route 
             path='/Compartments' element={< Compartments />}
           />
+
+          <Route path='/guide'
+          element={< Guide />} />
+          
+          <Route path='/installapp'
+          element={< Install />} />
 
           <Route 
           path='/floor/:floor_no' element={<FloorPage />}
