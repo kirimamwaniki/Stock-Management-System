@@ -169,7 +169,7 @@ function AddInventory ({onClose, setProducts, products}){
                 setDateReceived(e.target.value)
             }/>
 
-            <label htmlFor="Quantity">Brand: </label>
+            <label htmlFor="Quantity">Quantity: </label>
             <input 
             name="Quantity"
             placeholder="quantity"
